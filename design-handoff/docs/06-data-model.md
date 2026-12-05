@@ -231,6 +231,7 @@ DealResult {
   businessCategory: "SERVICES" | "FOOD_BEVERAGE",  // F4C / F4E vs TB2C / TB2E
   endsAt, quantityLeft: 50, thumbnailUrl?,
   firstDate: "2026-10-26",                         // first day the deal applies: the booking opens on it
+  nextSitting?: { date: "2026-10-24", from: "19:00" },   // events: the next sitting with places left ("SAT 24 OCT · 19:00" on the card)
   serviceIds?: string[]                            // SERVICES deals: the services it applies to (open question #61)
 }
 RecentSearch { query: "haircut brașov", searchedAt }   // this person's, newest first
@@ -238,6 +239,7 @@ RecentSearch { query: "haircut brașov", searchedAt }   // this person's, newest
 - **Ranking** of ALL (and inside each tab) is the backend's; the app shows the blocks in the order received and never re-sorts. Deals inside the Deals tab: `endsAt` ascending (ending soonest first).
 - **Rows of two** come from the backend as one block; a block with a single item shows one card in the left column.
 - **Only bookable deals**: not past `endsAt`, `quantityLeft > 0`, at a business that takes bookings in the app.
+- **On the card**: a coupon shows its `discount` and the time left to `endsAt`; an event shows `nextSitting` and `quantityLeft` as seats left (FOOD_BEVERAGE) or spots left (SERVICES).
 - **Recent searches**: saved when results are shown; tapping one runs it again; remove one; clear all.
 - **Status line** (place row): SERVICES / FOOD_BEVERAGE use the Opening status rule; ACCOMMODATION shows "Check-in HH:MM · Check-out HH:MM".
 

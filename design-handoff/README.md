@@ -56,6 +56,15 @@ Read in this order, then build:
 
 ## What's new in this update
 
+- **Search · deal cards that read as tickets** — in the All feed (`SR3`) and the Deals tab (`SR6`), the coupon and event cards were hard to follow and did not look like tickets; events had no marking at all. Each deal card is now a video tile with a **coloured ticket stub**:
+  - the whole card is green for a coupon and purple for an event, with a **COUPON** or **EVENT** label on the video;
+  - notches and a white tear line where the video ends;
+  - the stub: the discount ("15% OFF") or the next date and time of an event ("SAT 24 OCT · 19:00") in big type, then the title, the place and one fact (time left, or seats / spots left).
+
+  Spec: `docs/16-search.md` §8 and C55 in `docs/03`. Data: `DealResult.nextSitting` for events (`docs/06`). Small / medium / large references for SR3 and SR6 are updated.
+
+### Earlier updates
+
 - **Areas in Search (public)** — people find a county, city, town, commune or village in Search, the same way as a place, and every area has one profile. The map opens from an area, so the bottom bar loses Map.
   - `AR1` **Near you**: Search starts with the area you are in (Râșnov · Brașov County), a picture of the map around you (not a live map) and the three labels with counts. The area name opens its profile.
   - `AR2` / `AR5` **areas in the results**, before places: the area with its kind and the area it is in, then "<area> is part of" the area above. Areas with the same name are grouped, the smaller first ("2 areas named Brașov").
@@ -64,8 +73,6 @@ Read in this order, then build:
   - `NB1` / `NB2` **the bottom bar without Map**: A · Home · Search · + · **Activity** · Profile, or B · Home · Search · + · **Reservations** · Profile; the + stays in the middle; a dot when something waits. Choose one.
 
   Spec: [`docs/26-areas.md`](docs/26-areas.md). Small / medium / large references; components C102–C106; `area.*` colours in `docs/02` and `tokens.json`; *Areas* data in `docs/06`; rule A29 in the backend contract.
-
-### Earlier updates
 
 - **Map labels and places (public)** — the labels over the map and the list of places for each one. **Components only:** the map, its pins, the location button and the bottom nav are the app's existing Map tab and are not part of this export.
   - `MP1` **Labels pill**: **Food & Drinks · Accommodations · Entertainment**, each with its icon, its name and how many places are in view (the count at the icon's corner, clear of it). Only the labels with places in view show, in that order (`MP1O` one label, `MP1T` two); with none, the pill is hidden.

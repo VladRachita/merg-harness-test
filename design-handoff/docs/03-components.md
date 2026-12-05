@@ -395,9 +395,9 @@ Optional "Brand" tone: tile `#EEEAFD`, icon `#5B3FD6`. Default is Mono.
 - Seen in: SR3, SR5.
 
 ## 55. Deal card (2 per row)
-- C16 at the video-card height (290 at medium, scales like C7): radius 18; media = card − 76, play 40; sticker left 9 / bottom 8 (coupons only); tear line; stub 76, padding `0 12`: title 14.5/600 · place 12 secondary · `hourglass` 13 time left (red at Today / 1 day) | `ticket` 13 quantity left, 12/500.
+- A video tile with a **ticket stub**, at the video-card height (290 at medium, scales like C7), radius 18, filled with `offer.coupon` (coupon) or `offer.event` (event). Media = card − 104 with play 40 and the kind label (pill 24, **COUPON** `ticket-percent` / **EVENT** `ticket`, 11/800) top-left; two 18 `bg.page` notches and a dashed 2 white (60 %) tear line where the media ends; stub 104, white: the discount (20/800) or the next date and time (14.5/800) · title 14/600 · place 12 · one fact 12/600 (`hourglass` time left, or `users` seats / spots left).
 - Tap → the booking with the deal picked (F4C / F4E / TB2C / TB2E).
-- Seen in: SR3, SR6.
+- Seen in: SR3, SR6. Full spec: `16-search.md` §8.
 
 ## 56. Loading more
 - `role=status`, 44 tall, margin-top 16, gap 8: spinning ring 22 (track `line.divider`, arc `text.primary`) + "Loading more" 12.5 `text.secondary`. End of every infinite list.

@@ -1493,7 +1493,7 @@ Opens from the **Search** tab of the bottom navigation, for anyone (signed in or
 | Place row | `PlaceResult.businessId`, `.name`, `.verified`, `.category`, `.subcategoryLabel`, `.city`, `.avatarUrl?` | | Initial on the place's colour when there is no logo (B28). "Barber & salon · Brașov". No icon. |
 | Place status line | `PlaceResult.openingHours` + now (A4), or `.checkIn` / `.checkOut` (ACCOMMODATION) | | "**Open now** · Closes 20:00", "**Closes soon** · Until 22:30", "**Closed** · Opens 09:00", "**Check-in 14:00** · Check-out 11:00". |
 | Video card | `VideoResult.itemId`, `.itemType`, `.title`, `.businessName`, `.price{amount, currency, from}`, `.priceUnit?`, `.people`, `.durationMin?`, `.thumbnailUrl` | | *Haircut · Maestro Host · 120 RON · 1 · 60 min*; *Double Room · 250 RON / night · 2 · Details* (rooms have no duration). |
-| Deal card | `DealResult.offerId`, `.type`, `.title`, `.discount?`, `.businessName`, `.endsAt`, `.quantityLeft`, `.thumbnailUrl?` | | Sticker "15% OFF" (coupons only); time left from `endsAt` (red at Today / 1 day); `ticket` + quantity left. |
+| Deal card | `DealResult.offerId`, `.type`, `.title`, `.discount?`, `.businessName`, `.businessCategory`, `.endsAt`, `.quantityLeft`, `.nextSitting?{date, from}`, `.thumbnailUrl?` | | The colour and label from `type` (COUPON green, EVENT purple). Coupon: the discount "15% OFF" and the time left from `endsAt`. Event: `nextSitting` ("SAT 24 OCT · 19:00") and `quantityLeft` ("34 seats left" / "3 spots left"). |
 | Loading more | `SearchPage.nextCursor` | `string \| null` | Shown while the next page loads; `null` = last page (#53). |
 
 **Inputs:** tabs (All · Videos · Places · Deals; the query stays); the query.

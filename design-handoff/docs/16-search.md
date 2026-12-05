@@ -139,15 +139,16 @@ The reference board is drawn taller than the phone (1831 at medium) to show a wh
 | Note | `info` line 12.5 / 1.4 `text.secondary` (margin `14 4 0`): "Tap a deal to book with it: the coupon or event is already picked." |
 | End | **Loading more** |
 
-**Deal card** (C55) = the C16 ticket at 2 per row, as tall as a video card:
-- 290 tall at medium, radius 18, white, 1px `line.card`; the whole card is one link (label "Coupon: <title>, <place>" / "Event: <title>, <place>").
-- **Media** = card − 76 (214): the deal's video thumbnail (or its colour), play 40 centred (white 1.5 ring, `rgba(0,0,0,.5)`).
-- **Discount sticker** (coupons only): bottom-left of the media (left 9, bottom 8), as C16 ("15% OFF", "10 RON OFF").
-- **Tear line** at the media bottom: the two 14 notches + dashed 1.5 `line.outline`, inset 10 (as C16).
-- **Stub** 76, padding `0 12`, centred, gap 3:
-  - title 14.5/600, 1 line, ellipsis (the coupon's item, "Haircut", or the event's title, "Wine tasting");
-  - the place's name 12 `text.secondary`, 1 line, ellipsis;
-  - facts 12/500 `text.secondary`: `hourglass` 13 + time left (**red** at Today / 1 day, the Time left rule) · 1×12 `line.outline` divider · `ticket` 13 + quantity left.
+**Deal card** (C55) = a video tile with a **ticket stub**, 2 per row, as tall as a video card. It says at a glance that it is a deal, and which kind:
+- 290 tall at medium, radius 18, the whole card in the deal's colour: `offer.coupon` (green) for a coupon, `offer.event` (purple) for an event. The whole card is one link (label "Coupon: <title>, <place>" / "Event: <title>, <place>").
+- **Media** = card − 104 (186): the deal's video thumbnail (or its colour), play 40 centred (white 1.5 ring, `rgba(0,0,0,.5)`).
+- **Kind label** top-left of the media (left 8, top 8): a pill 24 tall, radius 12, in the deal's colour, white `ticket-percent` 15 + **COUPON** or `ticket` 15 + **EVENT**, 11/800, letter-spacing 0.05em, shadow `0 1 4 rgba(0,0,0,.3)`.
+- **Tear line** where the media ends: two 18 notches (`bg.page` circles centred on the left and right edges) and a dashed 2 white line at 60 %, inset 14.
+- **Stub** 104, padding `10 12`, centred, gap 2, white text:
+  - the big line, 1 line: the discount for a coupon ("15% OFF", "10 RON OFF", 20/800), or the next date and time for an event ("SAT 24 OCT · 19:00", 14.5/800);
+  - the title 14/600, 1 line, ellipsis (the coupon's item, "Haircut", or the event's title, "Wine tasting");
+  - the place's name 12 at 88 %, 1 line, ellipsis;
+  - one fact 12/600 with its icon 13: a coupon's time left (`hourglass` "1 day left", "Today"), an event's places left (`users` "34 seats left" at a restaurant, "3 spots left" for a service).
 
 The same card is used in the All feed.
 
@@ -164,12 +165,12 @@ The same card is used in the All feed.
 | C52 | **Recent search row** | §3 — `clock`, query (tap to run), remove X 44 |
 | C53 | **No results card** | §4 — icon circle 52, "No results for “<query>”", one hint line |
 | C54 | **Place result row** | §7 — avatar 48, name + verified, type · city (no icon), status line, chevron |
-| C55 | **Deal card (2 per row)** | §8 — C16 ticket at video-card height: media = card − 76, stub 76 with title, place, time left · quantity left |
+| C55 | **Deal card (2 per row)** | §8 — a video tile with a coloured ticket stub (green coupon, purple event): media = card − 104 with the COUPON / EVENT label, notches and tear line, stub 104 with the discount or the next date, title, place, one fact |
 | C56 | **Loading more** | §9 — spinner 22 + "Loading more", end of every infinite list |
 
 Reused as they are:
 - C7 public video card (with the place's name in place of the avatar stack);
-- C16 discount sticker and tear line;
+- the `offer.coupon` / `offer.event` colours of C16 (the deal card no longer uses the white C16 ticket);
 - C6 filter tiles, as plain icon tiles without counts;
 - the bottom navigation from HP.
 
@@ -183,7 +184,7 @@ Reused as they are:
 | Tabs | "All" · "Videos" · "Places" · "Deals" |
 | Places | "<type> · <city>" · "Open now" · "Closes <HH:MM>" · "Closes soon" · "Until <HH:MM>" · "Closed" · "Opens <HH:MM>" · "Check-in <HH:MM>" · "Check-out <HH:MM>" · "Verified" (badge label) |
 | Videos | as C7 ("from", "/ night", "N min", **Details**) |
-| Deals | "All" · "Events" · "Coupons" · "<N>% OFF" / "<N> RON OFF" · "Today" / "1 day" / "N days" · "Tap a deal to book with it: the coupon or event is already picked." |
+| Deals | "All" · "Events" · "Coupons" · "COUPON" · "EVENT" · "<N>% OFF" / "<N> RON OFF" · "<DAY> <D> <MON> · <HH:MM>" ("SAT 24 OCT · 19:00") · "Today" / "1 day left" / "N days left" · "<N> seats left" / "<N> spots left" · "Tap a deal to book with it: the coupon or event is already picked." |
 | End | "Loading more" |
 
 The query is shown as typed, in curly quotes. Place, video and deal titles are the businesses' own text and are not translated. Talk about a place with "they" (no gendered pronouns).
@@ -191,11 +192,11 @@ The query is shown as typed, in curly quotes. Place, video and deal titles are t
 ## 12. Small / large phones
 
 - **Small (360 × 640)**:
-  - Video and deal cards scale with the column width: **265** tall (deal media 189, stub stays 76).
+  - Video and deal cards scale with the column width: **265** tall (deal media 161, the stub stays 104). The event's date line fits at 158 wide.
   - Video bottom pills use the small compaction from `07` (font 12, gap 6, padding `0 8 0 10`); price pills gap 4.
   - Tabs, field, tiles and place rows do not change size; names and status lines ellipsize.
   - SR3 to SR6 scroll under the tabs; SR1 and SR2 fit.
-- **Large (430 × 932)**: cards **324** tall (deal media 248), more air; same layout.
+- **Large (430 × 932)**: cards **324** tall (deal media 220, stub 104), more air; same layout.
 - SR3's reference board is 1731 (small), 1831 (medium), 1967 (large) tall to show one page of the feed.
 
 ## 13. Data
