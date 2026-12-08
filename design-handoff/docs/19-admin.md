@@ -7,7 +7,7 @@ Unlike the rest of this handoff, it is a **desktop web app**:
 - the layout works from 1280 wide;
 - the side columns keep their width and the middle column flexes.
 
-It uses the app's tokens and Roboto, plus the admin's red **M** mark (`#E5383B`, a brand asset, not in `tokens.json`).
+It uses the app's tokens and Roboto, plus the Merg icon (`assets/brand/logo/icon.svg`, [`27-brand.md`](27-brand.md)). The references still draw the earlier red **M** mark (`#E5383B`); build the icon in its place.
 
 References: `../screenshots/desktop/<id>.png` (2×) and `../screens/desktop/<id>.html` (exact values).
 
@@ -61,7 +61,7 @@ The layout hides what a role cannot use, but **the server is the protection**: e
 ## 3. Top bar (AC1)
 
 - 64 tall, white, 1px `line.card` bottom border, padding `0 24`, gap 32.
-- **Brand:** M mark 28 (radius 8, `#E5383B`, white 15/700) + "Video Review Playlist" 16/600.
+- **Brand:** the Merg icon 28 × 28 (`logo/icon.svg`, its own rounded corners) + "Video Review Playlist" 16/600.
 - **Tabs:** 14.5, full bar height. The selected tab is 600 `text.primary` with a 2px `text.primary` underline; the others are 400 `text.secondary`. Badges: **Reviews** ink with white count; **Platform Users** `status.warningBg` / `status.warningText`.
 - **Right:** avatar 32 + **Logout** (white, 1px `line.outline`, 36, radius 12, `log-out` 16).
 
@@ -147,7 +147,7 @@ User Management, Host Management, Reservations, Categories, General, Platform Se
 
 | # | Component | Spec |
 |---|---|---|
-| AC1 | **Admin top bar** | §3 — M mark, product name, three tabs with badges, avatar, Logout |
+| AC1 | **Admin top bar** | §3 — the Merg icon, product name, three tabs with badges, avatar, Logout |
 | AC2 | **Queue row** | §4 — thumbnail 44 × 64, title, @username · age, tag chip; selected ring |
 | AC3 | **Decision bar** | §4 — Reject (R) · Approve (A) · Next (J), 48 tall, keyboard hints |
 | AC4 | **KPI card** | §5 — label, value 30/600, change line, sparkline |

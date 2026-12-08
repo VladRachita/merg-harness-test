@@ -109,3 +109,6 @@ Use this for every screen before calling it done.
 - [ ] **AR1–AR6**: Near you (a picture, the area's name opens its profile); areas before places in search, with the area they are part of and same names grouped; one profile for every area (no Follow, black Open map, Inside by kind or Places).
 - [ ] **NB1 / NB2**: the bottom bar without Map, with the chosen option (Activity or Reservations), the + in the middle and the waiting dot.
 - [ ] Everything in `26-areas.md` §10 (definition of done).
+- [ ] **Brand**: the app icon (iOS light / dark / tinted, Android adaptive + themed) and the loading screen **SP1** (coral, the white logo 160 × 64 in the middle) come from `assets/brand/`; SP1 matches `screenshots/*/sp1-loading.png` and stays only until the first screen is ready.
+- [ ] The website and admin top bars use `logo.svg` / `icon.svg`, never typed text; the website serves the favicon files.
+- [ ] Everything in `27-brand.md` §9 (definition of done).
