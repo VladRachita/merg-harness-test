@@ -347,3 +347,16 @@ Rules (details in `26-areas.md` §1):
 - one profile for every area: labels added up, Open map, Inside (by kind) or Places;
 - Open map opens that exact area's map, fitted to its border, with the labels pill and places sheet;
 - the bottom bar has no Map: option A (Activity) or B (Reservations) takes its slot.
+
+## V. Account — notifications
+
+```mermaid
+flowchart LR
+  SET[The app's settings] --> NT1[NT1 Notifications]
+  NT1 -- Start / End --> TP[time picker · 24-hour]
+  NT1 -- Time zone --> TZ[time zone list]
+```
+Rules (details in `28-notifications.md` §1):
+- booking updates (accepted, declined, cancelled) are always sent, at any hour; they have no switch;
+- Reminders, Review requests and Rewards & offers are sent only while their switch is on; a switch saves when flipped;
+- quiet hours: nothing but booking updates between Start and End in the chosen time zone (End before Start = overnight); saved with Save quiet hours.

@@ -62,6 +62,7 @@ Types: `string`, `int`, `bool`, `money` = `{ amount: number, currency: "RON" }`,
 | Public · Search | `SR1-start`, `SR2-no-results`, `SR3-all`, `SR4-videos`, `SR5-places`, `SR6-deals` |
 | Profile · New post | `NP1-pick-video`, `NP2-empty`, `NP3-written`, `NP4-tag-place`, `EP1-edit-post`, `EP2-delete-video` |
 | Account · Create or sign in | `AU1-profile-signed-out`, `AU2-email`, `AU3-create-account`, `AU4-date-of-birth`, `AU5-too-young` |
+| Account · Notifications | `NT1-notifications` |
 | Admin · Dashboard (web) | `AD1-reviews`, `AD2-analytics`, `AD3-host-approval` |
 | Host · Coupons & events (create) | `OF1-pick-video` … `OF13-event-check` |
 | Account · Convert to Business | `BC1-overview`, `BC2-legal`, `BC3*-category`, `BC4*-place-type`, `BC5-details`, `BC5B*-bookings`, `BC6-hours`, `BC7-ready` |
@@ -255,6 +256,12 @@ Full detail per screen is in the page sections below. ⚠ = a gap listed in §B.
 | `AU3-create-account` | `UsernameCheck` → `{available}` (while typing) | sign up `SignUpRequest{email, firstName, lastName, username, dateOfBirth, password}` |
 | `AU4-date-of-birth` | today (for the age) | — (the date is sent with sign up) |
 | `AU5-too-young` | `MIN_AGE` (16) | — (Create account disabled; the server refuses too) |
+
+**Account · Notifications**
+
+| Screen | Reads | Sends |
+|---|---|---|
+| `NT1-notifications` | `NotificationSettings{reminders, reviewRequests, rewardsOffers, quietHours{enabled, start, end, timeZone}}` | a switch: `NotificationSettingsUpdate{reminders \| reviewRequests \| rewardsOffers}` · Save quiet hours: `QuietHoursUpdate{enabled, start, end, timeZone}` |
 
 **Admin · Dashboard (web)** — every request checks `AdminRole` on the server.
 
@@ -1708,6 +1715,37 @@ Signed out, people use the app without an account; the **Profile tab** shows AU1
 
 **Actions:** none until an old-enough date is picked; the server must refuse a sign-up under `MIN_AGE` too.
 
+## Page: Account · Notifications
+
+What a signed-in person gets from Merg. Requests: `NotificationSettings`, `NotificationSettingsUpdate`, `QuietHoursUpdate` (see `docs/06-data-model.md` → *Notifications*). Spec: `docs/28-notifications.md`.
+
+### Screen 1 · Notifications (`NT1-notifications`, board *Notifications — Always on, You choose, Quiet hours*)
+
+**Opens with:** the signed-in account.
+
+**Elements displayed**
+
+| Element | Field | Type | Notes |
+|---|---|---|---|
+| Booking updates | — | fixed | Always on, no switch. |
+| Reminders | `NotificationSettings.reminders` | `bool` | One hour before the booking starts. |
+| Review requests | `NotificationSettings.reviewRequests` | `bool` | After a DONE reservation. |
+| Rewards & offers | `NotificationSettings.rewardsOffers` | `bool` | When a business sends this person a reward. |
+| Quiet hours | `NotificationSettings.quietHours.enabled` | `bool` | Off greys the bar, the times and the time zone. |
+| Start / End, day bar | `quietHours.start`, `quietHours.end` | `time` | 24-hour; end before start = the next day. The bar is computed in the app. |
+| Time zone | `quietHours.timeZone` | IANA zone | "Europe/Berlin". |
+
+**Inputs**
+
+| Input | Type | Rules |
+|---|---|---|
+| Reminders · Review requests · Rewards & offers | `bool` | Saved when flipped. |
+| Quiet hours | `bool` | Saved with Save quiet hours. |
+| Start · End | `time` | Platform time picker, 24-hour. Saved with Save quiet hours. |
+| Time zone | IANA zone | From the list of time zones. Saved with Save quiet hours. |
+
+**Actions:** a switch → `NotificationSettingsUpdate` with that one field; **Save quiet hours** → `QuietHoursUpdate{ enabled, start, end, timeZone }`.
+
 ## Page: Admin · Dashboard (web)
 
 The platform team's web app (1440 × 900). Every page and action checks the admin's role on the server (`AdminRole`: MODERATOR sees Reviews and Analytics; SUPER_ADMIN everything). See `docs/19-admin.md` §2 and `docs/06-data-model.md` → *Admin*.
@@ -2132,6 +2170,7 @@ The MVP website: one static page (1440 × 900 on a computer, full scroll on a ph
 | A27 | **Reviews on a profile** | `ReviewsQuery` lists a business's reviews. **Sort:** NEWEST = `createdAt` newest first (the default), OLDEST, HIGHEST = `stars` high to low then newest, LOWEST = low to high then newest. **Filters:** `withVideo`, `stars` (one value); they combine with the sort. **Paging:** cursor, `total` = how many match. **Rating:** `stats.rating` = the average of `stars`, one decimal; `stats.reviewsCount` = the number of reviews. **Report:** `ReportReview` records the report for the platform team; the review stays visible. | RP1–RP3, PF1, PS1, PA1 |
 | A28 | **Map labels and places** | `MapLabelsQuery` counts the approved businesses whose location is inside `bounds`, per category, and returns only the categories with at least one. `MapPlacesQuery` lists the approved businesses of one category inside `bounds`, nearest to `from` first (then by name), with a cursor. **Offer on a place:** its active coupon with the biggest discount, else its next active event, else none. **Rating:** as A27. The client runs both again when the map stops moving. | MP1–MP2U |
 | A29 | **Areas** | Areas come from official administrative boundaries, loaded per country with its kinds (RO: județ → COUNTY, municipiu → CITY, oraș → TOWN, comună → COMMUNE, sat → VILLAGE). Each approved business gets the smallest area that contains its location (at approval and when its address changes); `counts` add up over everything inside. **Search:** case- and accent-insensitive on `name` and `altNames`; areas before places in the All tab; only areas with places; the same name grouped, the smaller first, each with the area it is in. **Near you:** the smallest area with places that contains the person. **Inside:** per kind, the two with the most places; See all by places with a cursor. | AR1–AR6 |
+| A30 | **Notifications** | Booking updates (accepted, declined, auto-declined, cancelled) are always sent, at any hour. **Reminders** (one hour before `start`), **Review requests** (after a reservation becomes DONE) and **Rewards & offers** (a reward grant created for the person) are sent only when the matching `NotificationSettings` field is on. While `quietHours.enabled`, none of these three is sent between `start` and `end` in `quietHours.timeZone` (end before start = overnight). | NT1, RV*, MA*, CR* |
 
 ---
 
@@ -2205,6 +2244,7 @@ The MVP website: one static page (1440 × 900 on a computer, full scroll on a ph
 | **MapPlace** (map) | `businessId`, `name`, `avatarUrl?`, `initials`, `avatarColor`, `category`, `placeType`, `location { lat, lng }`, `distanceMeters`, `rating?`, `reviewsCount`, `offer? { kind COUPON\|EVENT, label }`; listed by `MapPlacesQuery { bounds, category, from, cursor? }`; counted by `MapLabelsQuery { bounds } → MapLabel { category, count }[]` | MP1–MP2U |
 | **Area** | `id`, `name`, `altNames[]`, `kind COUNTY\|CITY\|TOWN\|COMMUNE\|VILLAGE`, `parentId?`, `path[]`, `countryCode`, `outline`, `center`, `pictureUrl`, `counts { FOOD_BEVERAGE, ACCOMMODATION, SERVICES, total }`, `inside { kind, count }[]`; `Business.areaId`; read by `NearYouQuery`, the `AREA` / `AREA_GROUP` search blocks, `AreaInsideQuery`, `AreaPlacesQuery` | AR1–AR6 |
 | **Account** | `EmailCheck { email } → { exists }`; `UsernameCheck { username } → { available }`; `SignUpRequest { email, firstName, lastName, username, dateOfBirth, password }`; `MIN_AGE` (16) | AU2–AU5 |
+| **NotificationSettings** (per account) | `reminders`, `reviewRequests`, `rewardsOffers`, `quietHours { enabled, start, end, timeZone }`; `NotificationSettingsUpdate` (one field), `QuietHoursUpdate` | NT1; read by rule A30 |
 | **BusinessApplicationRequest** | `cui`, `certificateUploadId`, `category`, `placeType`, `offers[]` (0–6), `name`, `phone? { countryCode, number }`, `bookingChannel` IN_APP\|PHONE, `priceLevel` 1–4, `address { line, city, lat, lng }`, `maxPartySize`, `venueCapacity`, `servicesOffered` (10–1000), `openingHours` (7 days `{ open, from, to }`), `notifyWhenProcessed`, `termsAccepted`, `termsVersion` | BC1–BC7 |
 | **HostApplication** (from a person) | `business { name, category, type, city, address }`, `owner { name, email, phone }`, `documents`, `appliedAt`, `state` (see Admin) | BC7 → AD3 |
 | **Admin** | `AdminRole`; `ReviewItem` (+ `ReviewDecision`); `AnalyticsSummary { period, videos, people, reservations, health, previous, series }`; `HostApplication` (+ `HostDecision`) | AD1–AD3 |

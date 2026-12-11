@@ -67,6 +67,9 @@ Build these once and reuse them. Values are for the **medium** phone (390 × 844
 | Area · Town | `building-2` | Area · Commune / Village | the SVG path in the HTML (two houses) / `house` |
 | Open map (areas) | `map` | Inside (area profile) | `layout-grid` |
 | Bottom bar A · Activity | `calendar-check` | Bottom bar B · Reservations | `calendar` with day dots (the SVG path in the HTML) |
+| Booking updates (notifications) | `calendar-check` | Always on | `lock` |
+| Reminders / Review requests | `clock` / `star` | Rewards & offers | `gift` |
+| Quiet hours · Start / End | `moon` / `sun` | Time zone | `globe` + `chevron-down` |
 
 Stroke 1.8 at 20–26 px, 2–2.4 at 12–16 px. Filled: play, phone, star, more dots.
 
@@ -626,3 +629,15 @@ Optional "Brand" tone: tile `#EEEAFD`, icon `#5B3FD6`. Default is Mono.
 ## 106. Bottom bar without Map
 - C9 without Map; its slot takes option **A · Activity** (`calendar-check`, My activity) or **B · Reservations** (calendar with day dots); the + stays in the middle; a dot (8, `status.warning`, ringed in `dark.navBar`) on the new slot when something waits.
 - Seen in: NB1, NB2 (and the bars of AR1–AR6, option A). Full spec: `26-areas.md` §5.
+
+## 107. Settings group
+- An upper-case group label (13/700, letter spacing 0.06 em, `text.secondary`) over a white card (radius 22, soft shadow); its rows are separated by `line.card` lines inset 74 from the left and 16 from the right.
+- Seen in: NT1. Full spec: `28-notifications.md` §2.
+
+## 108. Notification row
+- Padding `14 16`: icon tile 44 (radius 14, icon 22) · name 16/600 over one line 13.5 `text.secondary` · a switch 52 × 32 (on `action.primary`, off `notify.switchOff`, knob 26), or the **Always on** pill (28, `bg.soft`, `lock` 14 + 12.5/600). On: the tile is `notify.tint` with a `notify.icon` icon (`notify.reward` for Rewards & offers); off: `bg.soft` with a `text.secondary` icon. The whole row toggles.
+- Seen in: NT1. Full spec: `28-notifications.md` §3.
+
+## 109. Quiet hours card
+- The Quiet hours switch row (`moon` tile, ink when on) · the **day bar** (40, radius 12, `notify.day` with a sun; the quiet part ink with a moon and "Quiet", placed on a noon-to-noon scale; the start and end times under its edges) · Start / End boxes (time 24/700) · Time zone row (48, `bg.page`) · **Save quiet hours** (primary). Off: everything but the switch row and the button at 0.4.
+- Seen in: NT1. Full spec: `28-notifications.md` §4.
