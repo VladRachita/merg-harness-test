@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <!-- The wordmark, 160 dp wide, inside the 192 dp circle of the 288 dp splash icon. -->
+    <group
+        android:translateX="68.035"
+        android:translateY="130.612"
+        android:scaleX="0.7336"
+        android:scaleY="0.7336">
+        <path
+            android:pathData="M0 36.5 V11.5 a11.5 11.5 0 0 1 23 0 V36.5 M23 11.5 a11.5 11.5 0 0 1 23 0 V36.5 M65 18.25 H101.5 A18.25 18.25 0 1 0 96.15 31.15 M120.5 36.5 V13 a13 13 0 0 1 13 -13 H135.5 M186.5 18.25 A18.25 18.25 0 0 0 150 18.25 A18.25 18.25 0 0 0 186.5 18.25 M186.5 0 V41 a15 15 0 0 1 -15 15 H162"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="11"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M199.4 35.5 a6.6 6.6 0 1 0 13.2 0 a6.6 6.6 0 1 0 -13.2 0"
+            android:fillColor="#FFFFC94D" />
+    </group>
+</vector>

@@ -4228,6 +4228,34 @@
         }
       },
       "links_to": []
+    },
+    {
+      "id": "SP1-loading",
+      "area": "brand",
+      "title": "Loading screen",
+      "purpose": "What people see while the app starts: coral #FF5A4F and the white logo (sun dot), 160 × 64, in the middle. Same on iOS and Android, every size, light and dark mode.",
+      "source": "SP-Loading.dc.html",
+      "files": {
+        "small": {
+          "html": "screens/small/sp1-loading.html",
+          "png": "screenshots/small/sp1-loading.png",
+          "width": 360,
+          "height": 640
+        },
+        "medium": {
+          "html": "screens/medium/sp1-loading.html",
+          "png": "screenshots/medium/sp1-loading.png",
+          "width": 390,
+          "height": 844
+        },
+        "large": {
+          "html": "screens/large/sp1-loading.html",
+          "png": "screenshots/large/sp1-loading.png",
+          "width": 430,
+          "height": 932
+        }
+      },
+      "links_to": []
     }
   ],
   "reference": {
@@ -4271,6 +4299,20 @@
       "width": 1280,
       "height": 2664,
       "purpose": "Source of the website pictures in assets/landing/: hero-desktop (750 × 800), hero-phone (393 × 660) and og-image (1200 × 630)."
+    },
+    "brand-logo": {
+      "html": "screens/reference/brand-logo.html",
+      "png": "screenshots/reference/brand-logo.png",
+      "width": 1200,
+      "height": 1454,
+      "purpose": "The logo merg. on light, coral, dark and in one colour; the icon and the mark; clear space and smallest sizes; the logo colours; what not to do."
+    },
+    "brand-icons": {
+      "html": "screens/reference/brand-icons.html",
+      "png": "screenshots/reference/brand-icons.png",
+      "width": 1200,
+      "height": 1932,
+      "purpose": "The app icon on iOS (light, dark, tinted) and Android (adaptive layers, launcher masks, themed, legacy), the store icons, the website icons and the loading screen at small, medium and large."
     }
   }
 }

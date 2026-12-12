@@ -26,7 +26,7 @@ Decisions, so they are not undone:
 ## 1. Structure
 
 **LP1 · computer (1440 × 900)**
-1. **Top bar** 80 tall, side padding 120: `merg` wordmark (link to the top) · **For businesses** (text button) · **Get the app** (ink pill).
+1. **Top bar** 80 tall, side padding 120: the logo, `assets/brand/logo/logo.svg` (link to the top) · **For businesses** (text button) · **Get the app** (ink pill).
 2. **Left column** at x 120, top 168, 580 wide:
    - label "New · Now in Brașov" (C83);
    - headline "Deals and events near you, in short videos." (H1);
@@ -36,7 +36,7 @@ Decisions, so they are not undone:
 4. **Footer** at left 120, 28 from the bottom: © 2026 Merg · Terms · Privacy · Contact.
 
 **LP2 · phone (full scroll: 1221 / 1291 / 1289 tall at 360 / 390 / 430)**
-1. **Top bar** 64 tall, padding `0 12 0 20`: wordmark · **Get the app** (ink pill).
+1. **Top bar** 64 tall, padding `0 12 0 20`: the logo · **Get the app** (ink pill).
 2. **Text**, padding `20 20 0`: label (C83) · H1 · lead · 24 below, the two store buttons side by side, each half the width (C84) · "Free on iPhone and Android". All of this is in the first screen.
 3. **Picture** (C86) `hero-phone`, 20 below, full width (393 × 660, scales with the width). Its top shows in the first screen on medium and large phones, so people scroll.
 4. **Footer**, padding `20 20 32`, top line `line.card`: "Own a place? Merg for businesses →" (44 tall) · © 2026 Merg · Terms · Privacy · Contact.
@@ -48,7 +48,7 @@ There is no QR code on phones (the person is already on their phone).
 | Element | Computer (LP1) | Phone (LP2) |
 |---|---|---|
 | Side padding | 120 | 20 |
-| Wordmark `merg` | 28/32, 700, −0.035em, link 44 tall | 26/30, 700, link 44 tall |
+| Logo (`logo.svg`, [`27-brand.md`](27-brand.md)) | 72 wide, centred in a 44-tall link | 68 wide, link 44 tall |
 | Top bar buttons | 44 tall, radius 22, 15/20 500; **Get the app** `action.primary` + white, padding `0 20`; For businesses transparent, padding `0 16`, `bg.page` on hover | Get the app only, padding `0 18` |
 | Label (C83) | 32 tall, radius 16, padding `0 14 0 12`, `brand.tintBg`, text `brand.tintIcon` 14/18 500, dot 8 `brand.accent`, gap 8 | same |
 | H1 | `font.size.landingTitle` 60/66, 700, −0.035em, `text.primary`; 22 under the label | `landingTitlePhone` 38/44 (`landingTitleSmallScreen` 34/40 under 375), −0.03em; 18 under the label |
@@ -131,7 +131,7 @@ Every page has these tags in `<head>`:
 - Open Graph: `og:title`, `og:description`, `og:type=website`, `og:image` = `og-image.jpg` (1200 × 630), `og:locale`;
 - Twitter card: `summary_large_image`;
 - the Smart App Banner (§3);
-- the app icon as the favicon and Apple touch icon.
+- the app icon as the favicon and Apple touch icon: the files are in `assets/brand/favicon/`; the four `<head>` tags are in [`27-brand.md`](27-brand.md) §6.
 
 ## 8. Speed, and the backend
 
@@ -146,7 +146,7 @@ Every page has these tags in `<head>`:
 - **Reading order:** top bar → H1 → lead → store buttons → QR card → picture → footer. One H1.
 - **Picture:** has its alt text (§4).
 - **QR:** the SVG is hidden from screen readers; the card's text says what it is.
-- **Touch targets:** every link and button is at least 44 tall (the wordmark link too).
+- **Touch targets:** every link and button is at least 44 tall (the logo link too).
 - **Contrast** (all at least 4.5 : 1):
   - lead 11.6;
   - footer and secondary text 6.6;
@@ -157,7 +157,7 @@ Every page has these tags in `<head>`:
 
 - **Font:** Roboto 500 / 700 (the canvas used the system font at 600 / 800).
 - **Footer text:** `text.secondary` instead of `text.tertiary`, for contrast. The canvas is updated too.
-- **Wordmark:** the link is 44 tall (touch target).
+- **Logo:** the link is 44 tall (touch target); `alt="Merg"`.
 - **For businesses:** goes to the download (in the canvas it opens the app's Convert to Business screens, as a prototype link).
 - **Picture:** exported as an image; the canvas draws it live.
 

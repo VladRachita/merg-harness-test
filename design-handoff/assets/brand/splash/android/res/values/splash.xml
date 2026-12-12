@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The loading screen (androidx.core:core-splashscreen). Rename Theme.Merg to the app's own theme. -->
+<resources>
+    <color name="splash_background">#FF5A4F</color>
+
+    <style name="Theme.Merg.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Merg</item>
+    </style>
+</resources>

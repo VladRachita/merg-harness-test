@@ -1,4 +1,4 @@
-# Design handoff — Video-first profiles, booking, table booking, team, customer rewards, reservations, my activity, search, areas, the map, new post, account, notifications, host tools, the admin dashboard, Convert to Business and the website landing page
+# Design handoff — Video-first profiles, booking, table booking, team, customer rewards, reservations, my activity, search, areas, the map, new post, account, notifications, host tools, the admin dashboard, Convert to Business, the website landing page and the brand (logo, app icon, loading screen)
 
 Everything an implementing agent needs to build the screens designed in the **Profile Quick Actions** design canvas, for **Android and iOS**, on **small, medium and large phones**, so the result looks exactly like the designs.
 
@@ -35,8 +35,9 @@ Read in this order, then build:
 23. [`docs/24-profile-reviews.md`](docs/24-profile-reviews.md) — the full spec of the **Profile reviews** (the rating in the profile header, the Reviews tab with sort and filters, every review as a card with or without a video, the full-screen viewer with Book and Report), with its own definition of done.
 24. [`docs/25-map.md`](docs/25-map.md) — the full spec of the **Map labels and places**: the pill over the map (Food & Drinks · Accommodations · Entertainment, only the ones with places in view, each with its count) and the sheet that lists the places of one label as avatars, nearest first. Only these two components are designed; the map itself is the app's existing Map tab.
 25. [`docs/26-areas.md`](docs/26-areas.md) — the full spec of **Areas in Search**: Near you (a picture of the map around you), areas in the search results (with the area they are part of, same names grouped), one profile for every area (county, city, town, commune, village) with Open map, and the two options for the bottom bar without Map.
-26. [`docs/28-notifications.md`](docs/28-notifications.md) — the full spec of the **Notifications** page (Always on: Booking updates · You choose: Reminders, Review requests, Rewards & offers, one switch each · Quiet hours with the sun-and-moon day bar, Start, End, Time zone, Save quiet hours), with its own definition of done.
-27. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
+26. [`docs/27-brand.md`](docs/27-brand.md) — the **brand**: the logo **merg.** and how to use it, the app icon for iOS (light, dark, tinted) and Android (adaptive, themed), the **loading screen** (`SP1`), the website favicon and the store icons, with where each file goes and its own definition of done.
+27. [`docs/28-notifications.md`](docs/28-notifications.md) — the full spec of the **Notifications** page (Always on: Booking updates · You choose: Reminders, Review requests, Rewards & offers, one switch each · Quiet hours with the sun-and-moon day bar, Start, End, Time zone, Save quiet hours), with its own definition of done.
+28. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
 
 ## What is in this folder
 
@@ -49,6 +50,8 @@ Read in this order, then build:
 | `assets/tiles/` | The standard images for the **Events** and **Coupons** tiles of the Coupons & Events tab: SVG master, Android WebP for each density, iOS image sets. **Use these files as they are**; the rules are in `assets/tiles/README.md`. |
 | `screens/reference/tile-image*.html` | The two tile images, the tiles in the tab at small, medium and large, and the files, crop and rules. |
 | `assets/landing/` | The website pictures: the phone picture for computers and for phones (WebP, 1× to 3×, transparent) and the link preview image. **Use these files as they are**; the rules are in `assets/landing/README.md`. Source: `screens/reference/landing-hero.html`. |
+| `assets/brand/` | The logo (SVG and PNG), the app icon (iOS `AppIcon.appiconset`, Android adaptive vectors and PNGs), the loading screen (Android vector + theme, iOS image set, colour and `Info.plist` keys), the website favicon set and the store icons and feature graphics. **Use these files as they are**; the map is in `assets/brand/README.md`, the rules in `docs/27-brand.md`. |
+| `screens/reference/brand-logo.html`, `brand-icons.html` | The logo, clear space, colours and what not to do; every icon and the loading screen, per platform. |
 | `screens.json` | Manifest: every screen id, title, purpose, files per size, and the screens it links to. |
 | `tokens.json` | Design tokens. |
 | `strings.json` | UI strings in EN, RO, DE, IT, ES, FR taken from the designs. |
@@ -57,14 +60,26 @@ Read in this order, then build:
 
 ## What's new in this update
 
+- **Brand · the logo merg.** — Idea 1 from the logo ideas is the logo. **Use the files in `assets/brand/` as they are**:
+  - **logo**: the drawn letters "merg" and the dot (the full stop). Ink with a coral dot on light; white with a sun dot on coral and dark; one colour. Clear space, smallest sizes and what not to do are in `screenshots/reference/brand-logo.png`.
+  - **app icon**: the coral icon with the white m and the sun dot.
+    - iOS: one 1024 file each for light, dark and tinted, ready for `Assets.xcassets`.
+    - Android: the adaptive icon as vectors (background, foreground, monochrome for themed icons), plus PNGs for Android 7 and older.
+  - `SP1` **loading screen**: coral and the white logo, 160 × 64, in the middle; the same at small, medium and large. Android: SplashScreen API; iOS: `UILaunchScreen`. It stays only until the first screen is ready.
+  - **website**: `favicon.ico` (16, 32, 48), `favicon.svg`, the Apple touch icon, the Android icons and the manifest, with the `<head>` tags.
+  - **stores**: the App Store icon (1024, no alpha), the Google Play icon (512), and the Google Play feature graphics in EN and RO with the logo in place of the typed "merg".
+  - The website top bar and the admin top bar now use the logo files (`docs/22`, `docs/19`).
+
+  Spec: [`docs/27-brand.md`](docs/27-brand.md). `color.logo` in `tokens.json` and `docs/02`: only for the logo, never for app buttons or accents. The other logo ideas stay on the canvas; only Idea 1 is in this handoff.
+
+### Earlier updates
+
 - **Notifications (account)** — one page where a signed-in person picks what Merg sends them, in three groups:
   - **Always on**: Booking updates (accepted, declined or cancelled), with a lock and no switch, so people know they always get them, even during quiet hours.
   - **You choose**: Reminders (one hour before the booking), Review requests (after a visit) and Rewards & offers (a reward from a place you visited). One icon and one switch each; off turns the icon grey. A switch saves when flipped.
   - **Quiet hours**: the switch, then a **day bar** that shows the quiet part as a picture (sun for the day, the dark part with the moon, the start and end times under it; noon to noon so a night is one piece), Start and End, Time zone and **Save quiet hours**. Off greys them.
 
   Spec: [`docs/28-notifications.md`](docs/28-notifications.md). `NT1` at small / medium / large; components C107–C109; `notify.*` colours in `docs/02` and `tokens.json`; *Notifications* data in `docs/06`; rule A30 in the backend contract.
-
-### Earlier updates
 
 - **Search · deal cards that read as tickets** — in the All feed (`SR3`) and the Deals tab (`SR6`), the coupon and event cards were hard to follow and did not look like tickets; events had no marking at all. Each deal card is now a video tile with a **coloured ticket stub**:
   - the whole card is green for a coupon and purple for an event, with a **COUPON** or **EVENT** label on the video;
@@ -231,7 +246,7 @@ Read in this order, then build:
 - Small / medium / large references for all of the above; new tokens `color.calendar.*`, `color.offer.*` and radii for calendar cells, day tile and offer cards.
 - Booking form: **First name and Last name are two fields** on one row (never "Full name").
 
-## Screen inventory (126 phone screens × 3 sizes + 3 desktop screens)
+## Screen inventory (127 phone screens × 3 sizes + 3 desktop screens)
 
 | Area | Screens |
 |---|---|
@@ -255,6 +270,7 @@ Read in this order, then build:
 | Public — map labels and places (components only) | `MP1-pill` (+ `MP1O-pill-one`, `MP1T-pill-two`), `MP2-places` (+ `MP2L-places-20`, `MP2U-places-up`) |
 | Public — areas in Search | `AR1-near-you`, `AR2-search-town`, `AR3-town`, `AR4-county`, `AR5-search-same-name`, `AR6-city` |
 | Bottom bar without Map (two options) | `NB1-bar-activity`, `NB2-bar-reservations` |
+| Brand — loading screen | `SP1-loading` |
 | Salon booking — regular customer | `R1-services-stylist-picked`, `R2-video`, `R3-pick-time`, `SV-included` |
 | Salon booking — first visit | `F1-services-everyone`, `F2-video`, `F3-choose-stylist`, `F4-pick-time` (+ offer states `F4C-pick-time-coupon`, `F4E-pick-time-event`) |
 | Coupons & Events tab | `CE1-coupons-events` |
@@ -278,7 +294,7 @@ Copy this as the first message, adjusted for your app's repository:
 You are implementing new screens in our mobile app (Android + iOS). The complete design
 handoff is in design-handoff/ (README.md first). Follow it exactly:
 
-1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–26 and 28) before writing code.
+1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–28) before writing code.
 2. Map tokens.json into the app's theme (colours, type, radii, spacing). Do not add new values.
    Copy the images in design-handoff/assets/ into the app as they are (assets/tiles/README.md says
    where each file goes). Do not redraw, recolour or replace them.
@@ -296,6 +312,8 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    (AU1 → AU5, see docs/18-account.md) → notifications (NT1, see docs/28-notifications.md) → convert to business (BC1 → BC7 with the BC3 / BC4 category
    states, see docs/21-business-conversion.md). The admin dashboard (AD1 → AD3, web, see
    docs/19-admin.md) is a separate web app: build it after the mobile app, or in its own repository.
+   The brand (app icon, loading screen SP1, logo; see docs/27-brand.md) is its own step and touches
+   no other screen: copy the files in design-handoff/assets/brand/ as they are.
 4. Every screen must match screenshots/{small,medium,large}/<id>.png. Use the HTML in
    screens/ for exact sizes. Respect docs/07 for small/medium/large and safe areas.
 5. Wire navigation exactly as docs/05-flows.md (and screens.json "links_to"). Screens with a
@@ -304,7 +322,7 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
 7. When a screen is done, compare it to the screenshots at all three sizes and go through
    docs/09-acceptance-checklist.md (and docs/11 §12 for table booking, docs/12 §8 for team,
    docs/13 §13 for customers & rewards, docs/14 §13 for reservations, docs/15 §13 for my
-   activity, docs/16 §14 for search, docs/17 §12 for new post, docs/18 §11 for account, docs/19 §11 for the admin, docs/20 §11 for coupons & events, docs/21 §13 for convert to business, docs/23 §12 for the video review, docs/24 §10 for the profile reviews, docs/28 §9 for notifications). Report any deviation
+   activity, docs/16 §14 for search, docs/17 §12 for new post, docs/18 §11 for account, docs/19 §11 for the admin, docs/20 §11 for coupons & events, docs/21 §13 for convert to business, docs/23 §12 for the video review, docs/24 §10 for the profile reviews, docs/27 §9 for the brand, docs/28 §9 for notifications). Report any deviation
    instead of silently changing the design.
 ```
 
@@ -337,6 +355,7 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    | 15 · Profile reviews | "Phase 15: build the reviews on a profile exactly as docs/24-profile-reviews.md. The profile header shows the rating once (★ average with one decimal · n reviews, or No reviews yet) and opens the Reviews tab. RP1: one sideways row of chips, the Sort chip (Newest by default; RP1S sheet with Newest / Oldest / Highest score / Lowest score, picking applies), With video, and ★ 5–★ 1 (one at a time, the active one moved to the front); with a filter on, the count line and Clear all; RP1N No reviews match with Clear filters. Every review is a card of the public video card size, two per row: with a video the poster, stars pill, reviewer, title and +/-; without, the stars and word, +/- rows, what · date. Any card opens the full-screen viewer (RP2 video / RP3 card) that swipes through the same filtered list, with Book (the profile's main action, Call for accommodation) and Report (three vertical dots, confirm, ReportReview). Data per docs/06 (Reviews on a profile) and A27. Done = docs/24 §10 at small, medium and large." |
    | 16 · Map labels and places | "Phase 16: build the map's labels and places exactly as docs/25-map.md, on the existing Map tab (do not change the map, its pins or the bottom nav). MP1: the pill floats 24 above the nav and shows only the labels with places in view, in the order Food & Drinks · Accommodations · Entertainment, each with its icon, its name and the count at the icon's corner (99+ from 100); with none, it is hidden. A label opens MP2: the places as avatars, 3 per row, nearest first, with one sticker at most, the name, the rating and the distance; the sheet keeps its height, scrolls and keeps loading; dragged up it stops 44 below the top, × brings it back, ← shows the pill again; a place opens PF1 / PS1 / PA1. Match screenshots/*/mp*.png." |
    | 17 · Areas | "Phase 17: build Areas in Search exactly as docs/26-areas.md. AR1: Search starts with Near you, the area the person is in (a static picture of the map, not a live map) with the three labels and counts; the area name opens its profile. AR2 / AR5: areas come before places in the All tab, each with its kind and the area it is in, then “<area> is part of” the area above; the same name is grouped, the smaller first. AR3 / AR4 / AR6: one profile for every area: kind badge, “<Kind> · <area it is in>”, the labels added up, Open map (black, full width, no Follow); Inside (one section per kind, two biggest, See all) or Places for the smallest. Open map opens that area's map fitted to its border with the pill and sheet of docs/25-map.md. Bottom bar: the chosen option, NB1 (Activity) or NB2 (Reservations), takes the Map slot. Match screenshots/*/ar*.png and nb*.png." |
+   | 18 · Brand | "Phase 18: add the brand exactly as docs/27-brand.md, using the files in design-handoff/assets/brand/ as they are. App icon: iOS AppIcon.appiconset (light, dark, tinted); Android adaptive icon with the monochrome layer, and delete the template icons. Loading screen SP1: Android core-splashscreen theme, iOS UILaunchScreen with the SplashBackground colour and SplashLogo image. Website: the favicon tags and the logo in the top bar; admin: icon.svg. Match screenshots/*/sp1-loading.png and screens/reference/brand-*.html." |
    | 19 · Notifications | "Phase 19: build the Notifications page NT1 exactly as docs/28-notifications.md. Three groups: Always on (Booking updates with the lock pill, no switch), You choose (Reminders, Review requests, Rewards & offers: icon tile 44, name and one line, the 52 × 32 switch, ink when on; off turns the tile grey; a switch saves when flipped), Quiet hours (switch row, the noon-to-noon day bar with the sun and the dark quiet part with the moon, Start / End boxes with the 24-hour time picker, Time zone, Save quiet hours; off greys the bar, times and time zone at 0.4). Booking updates are always sent; the other three never while off or during quiet hours (rule A30). Check at 360, 390 and 430." |
 
 5. **Verify every phase visually.** Run on an iPhone SE / 15 / 15 Pro Max simulator and 360 / ~393 / ~430-wide Android emulators, take screenshots, put them next to `screenshots/<size>/<id>.png` (overlay at 50 %), and go through `docs/09-acceptance-checklist.md`. Ask the agent to attach the screenshots and list any deviation in the PR description.
