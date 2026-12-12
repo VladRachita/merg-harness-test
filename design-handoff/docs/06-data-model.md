@@ -456,6 +456,24 @@ SignUpRequest {
 - The date picker opens on 2000-01-01 when empty; valid dates only (no 31 Feb); years back to 100 years ago.
 - Signed out, the Profile tab shows AU1; no other screen asks for an account.
 
+## Notifications (settings)
+```ts
+NotificationSettings {                                      // per account; NT1
+  reminders: false,                                          // one hour before the booking starts
+  reviewRequests: true,                                      // after a DONE reservation
+  rewardsOffers: true,                                       // when a business sends this person a reward
+  quietHours: {
+    enabled: true,
+    start: "22:00", end: "09:00",                            // time, 24-hour; end before start = the next day
+    timeZone: "Europe/Berlin"                                // IANA name
+  }
+}
+NotificationSettingsUpdate { reminders? | reviewRequests? | rewardsOffers? }   // sent when a switch is flipped
+QuietHoursUpdate { enabled, start, end, timeZone }          // sent by Save quiet hours
+```
+- **Booking updates** (accepted, declined, auto-declined, cancelled) have no setting: always sent, also during quiet hours.
+- A notification under **You choose** is sent only when its setting is on and, while quiet hours are on, the send time is not between `start` and `end` in `timeZone`.
+
 ## Admin (dashboard)
 ```ts
 AdminRole = "MODERATOR" | "SUPER_ADMIN"                     // checked on the server for every page and action
