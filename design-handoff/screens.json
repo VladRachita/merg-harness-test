@@ -4202,6 +4202,34 @@
       "links_to": []
     },
     {
+      "id": "NT1-notifications",
+      "area": "account",
+      "title": "Account · Notifications",
+      "purpose": "Pick what Merg sends you, in three groups: Always on (Booking updates), You choose (Reminders, Review requests, Rewards & offers, one switch each) and Quiet hours (switch, day bar, Start and End, Time zone, Save quiet hours).",
+      "source": "NT-1-List.dc.html",
+      "files": {
+        "small": {
+          "html": "screens/small/nt1-notifications.html",
+          "png": "screenshots/small/nt1-notifications.png",
+          "width": 360,
+          "height": 993
+        },
+        "medium": {
+          "html": "screens/medium/nt1-notifications.html",
+          "png": "screenshots/medium/nt1-notifications.png",
+          "width": 390,
+          "height": 959
+        },
+        "large": {
+          "html": "screens/large/nt1-notifications.html",
+          "png": "screenshots/large/nt1-notifications.png",
+          "width": 430,
+          "height": 943
+        }
+      },
+      "links_to": []
+    },
+    {
       "id": "SP1-loading",
       "area": "brand",
       "title": "Loading screen",

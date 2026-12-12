@@ -38,7 +38,7 @@
 | 34 | **Auto-accept** | RV1–RV3 | The designs make every booking a request. Whether a business can accept all bookings automatically (a setting) is not designed. |
 | 35 | Answer deadline | RV2 | 24 hours, then declined automatically (designed copy). For requests whose time starts sooner than 24 h away, proposal: the deadline is 1 hour before the start. Confirm. |
 | 36 | **Customer side of a request** | TB3/TB4, F4, R3 | My activity (MA1, MA3, MA4, MA5) now shows Waiting / Confirmed / Declined with the reason / Cancelled. Still open: the last booking step should say "Request sent" instead of booked (TB4 says booked); ties to #1 and #15. |
-| 37 | Notifications | RV1, RV5 | Push to the host for a new request, and to the customer for accepted / declined / cancelled / auto-declined, are not designed. |
+| 37 | Notifications | RV1, RV5 | Push to the host for a new request, and to the customer for accepted / declined / cancelled / auto-declined, are not designed. Which notifications a person gets is set on the Notifications page (`NT1`, `28-notifications.md`). |
 | 38 | Time held while waiting | RV2 | Proposal: a waiting request holds its time (not offered to others) until it is answered or declined automatically. Confirm. |
 | 39 | Cancel reservation | RV5 | Confirmation dialog, whether a reason is asked, and the customer message are not designed (use the platform's destructive dialog). |
 | 40 | **No-show** | RV6, RV1 | Not counted as a visit. The "No-show" chip on RV1 (proposal: `status.danger` text on `bg.soft`) and any consequence (repeated no-shows, deposits) are not designed. |

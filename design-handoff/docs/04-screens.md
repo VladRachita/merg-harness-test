@@ -336,6 +336,15 @@ AU3 with 12 Mar 2014 in red, "You need to be 16 or older to create an account." 
 
 ---
 
+## Account — notifications
+
+Full spec, sizes and states: [`28-notifications.md`](28-notifications.md). Opens from the app's settings. Summary:
+
+### NT1-notifications · Notifications
+ALWAYS ON: **Booking updates** "Accepted, declined or cancelled." · `lock` Always on → YOU CHOOSE: **Reminders** "One hour before your booking." (off, grey tile) · **Review requests** (on) · **Rewards & offers** (on, yellow tile) → QUIET HOURS: **Quiet hours** (on) "No notifications between these hours, except booking updates." → day bar (sun · Quiet 22:00 → 09:00) → Start 22:00 · End 09:00 → Time zone Europe/Berlin → **Save quiet hours**.
+
+---
+
 ## Public — search
 
 Full spec, sizes and states: [`16-search.md`](16-search.md). Opens from the **Search** tab of the bottom nav. Summary:

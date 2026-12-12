@@ -1,4 +1,4 @@
-# Design handoff — Video-first profiles, booking, table booking, team, customer rewards, reservations, my activity, search, areas, the map, new post, account, host tools, the admin dashboard, Convert to Business, the website landing page and the brand (logo, app icon, loading screen)
+# Design handoff — Video-first profiles, booking, table booking, team, customer rewards, reservations, my activity, search, areas, the map, new post, account, notifications, host tools, the admin dashboard, Convert to Business, the website landing page and the brand (logo, app icon, loading screen)
 
 Everything an implementing agent needs to build the screens designed in the **Profile Quick Actions** design canvas, for **Android and iOS**, on **small, medium and large phones**, so the result looks exactly like the designs.
 
@@ -36,7 +36,8 @@ Read in this order, then build:
 24. [`docs/25-map.md`](docs/25-map.md) — the full spec of the **Map labels and places**: the pill over the map (Food & Drinks · Accommodations · Entertainment, only the ones with places in view, each with its count) and the sheet that lists the places of one label as avatars, nearest first. Only these two components are designed; the map itself is the app's existing Map tab.
 25. [`docs/26-areas.md`](docs/26-areas.md) — the full spec of **Areas in Search**: Near you (a picture of the map around you), areas in the search results (with the area they are part of, same names grouped), one profile for every area (county, city, town, commune, village) with Open map, and the two options for the bottom bar without Map.
 26. [`docs/27-brand.md`](docs/27-brand.md) — the **brand**: the logo **merg.** and how to use it, the app icon for iOS (light, dark, tinted) and Android (adaptive, themed), the **loading screen** (`SP1`), the website favicon and the store icons, with where each file goes and its own definition of done.
-27. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
+27. [`docs/28-notifications.md`](docs/28-notifications.md) — the full spec of the **Notifications** page (Always on: Booking updates · You choose: Reminders, Review requests, Rewards & offers, one switch each · Quiet hours with the sun-and-moon day bar, Start, End, Time zone, Save quiet hours), with its own definition of done.
+28. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
 
 ## What is in this folder
 
@@ -72,6 +73,13 @@ Read in this order, then build:
   Spec: [`docs/27-brand.md`](docs/27-brand.md). `color.logo` in `tokens.json` and `docs/02`: only for the logo, never for app buttons or accents. The other logo ideas stay on the canvas; only Idea 1 is in this handoff.
 
 ### Earlier updates
+
+- **Notifications (account)** — one page where a signed-in person picks what Merg sends them, in three groups:
+  - **Always on**: Booking updates (accepted, declined or cancelled), with a lock and no switch, so people know they always get them, even during quiet hours.
+  - **You choose**: Reminders (one hour before the booking), Review requests (after a visit) and Rewards & offers (a reward from a place you visited). One icon and one switch each; off turns the icon grey. A switch saves when flipped.
+  - **Quiet hours**: the switch, then a **day bar** that shows the quiet part as a picture (sun for the day, the dark part with the moon, the start and end times under it; noon to noon so a night is one piece), Start and End, Time zone and **Save quiet hours**. Off greys them.
+
+  Spec: [`docs/28-notifications.md`](docs/28-notifications.md). `NT1` at small / medium / large; components C107–C109; `notify.*` colours in `docs/02` and `tokens.json`; *Notifications* data in `docs/06`; rule A30 in the backend contract.
 
 - **Search · deal cards that read as tickets** — in the All feed (`SR3`) and the Deals tab (`SR6`), the coupon and event cards were hard to follow and did not look like tickets; events had no marking at all. Each deal card is now a video tile with a **coloured ticket stub**:
   - the whole card is green for a coupon and purple for an event, with a **COUPON** or **EVENT** label on the video;
@@ -238,7 +246,7 @@ Read in this order, then build:
 - Small / medium / large references for all of the above; new tokens `color.calendar.*`, `color.offer.*` and radii for calendar cells, day tile and offer cards.
 - Booking form: **First name and Last name are two fields** on one row (never "Full name").
 
-## Screen inventory (126 phone screens × 3 sizes + 3 desktop screens)
+## Screen inventory (127 phone screens × 3 sizes + 3 desktop screens)
 
 | Area | Screens |
 |---|---|
@@ -253,6 +261,7 @@ Read in this order, then build:
 | Customer — video review | `VR1-stars`, `VR2-details`, `VR3-add-video`, `VR4-video-added`, `VR5-on-video`, `VR6-posted` |
 | Profile — new post | `NP1-pick-video`, `NP2-empty`, `NP3-written`, `NP4-tag-place`, `EP1-edit-post`, `EP2-delete-video` |
 | Account — create or sign in | `AU1-profile-signed-out`, `AU2-email`, `AU3-create-account`, `AU4-date-of-birth`, `AU5-too-young` |
+| Account — notifications | `NT1-notifications` |
 | Admin — web dashboard (desktop) | `AD1-reviews`, `AD2-analytics`, `AD3-host-approval` |
 | Public — search | `SR1-start`, `SR2-no-results`, `SR3-all`, `SR4-videos`, `SR5-places`, `SR6-deals` |
 | Public — accommodation | `PA1-profile-rooms`, `PA2-room-video`, `PA3-room-included` |
@@ -285,11 +294,11 @@ Copy this as the first message, adjusted for your app's repository:
 You are implementing new screens in our mobile app (Android + iOS). The complete design
 handoff is in design-handoff/ (README.md first). Follow it exactly:
 
-1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–27) before writing code.
+1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–28) before writing code.
 2. Map tokens.json into the app's theme (colours, type, radii, spacing). Do not add new values.
    Copy the images in design-handoff/assets/ into the app as they are (assets/tiles/README.md says
    where each file goes). Do not redraw, recolour or replace them.
-3. Build the shared components from docs/03-components.md first (C1–C106), then the screens from
+3. Build the shared components from docs/03-components.md first (C1–C109), then the screens from
    docs/04-screens.md, in the order: host services → host rooms → host team (TM1 → TM3, see
    docs/12-team.md) → host customers & rewards (CR1 → CR10, see docs/13-customers-rewards.md) →
    host reservations (RV1 → RV6, see docs/14-reservations.md) → public profiles (with their reviews,
@@ -300,7 +309,7 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    customer my activity (MA1 → MA6, see docs/15-my-activity.md) → customer video review (VR1 → VR6,
    see docs/23-video-review.md) → public search
    (SR1 → SR6, see docs/16-search.md) → map labels and places (MP1 → MP2, see docs/25-map.md) → areas (AR1 → AR6, see docs/26-areas.md) → new post (NP1 → NP4, EP1 → EP2, see docs/17-new-post.md) → account
-   (AU1 → AU5, see docs/18-account.md) → convert to business (BC1 → BC7 with the BC3 / BC4 category
+   (AU1 → AU5, see docs/18-account.md) → notifications (NT1, see docs/28-notifications.md) → convert to business (BC1 → BC7 with the BC3 / BC4 category
    states, see docs/21-business-conversion.md). The admin dashboard (AD1 → AD3, web, see
    docs/19-admin.md) is a separate web app: build it after the mobile app, or in its own repository.
    The brand (app icon, loading screen SP1, logo; see docs/27-brand.md) is its own step and touches
@@ -313,7 +322,7 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
 7. When a screen is done, compare it to the screenshots at all three sizes and go through
    docs/09-acceptance-checklist.md (and docs/11 §12 for table booking, docs/12 §8 for team,
    docs/13 §13 for customers & rewards, docs/14 §13 for reservations, docs/15 §13 for my
-   activity, docs/16 §14 for search, docs/17 §12 for new post, docs/18 §11 for account, docs/19 §11 for the admin, docs/20 §11 for coupons & events, docs/21 §13 for convert to business, docs/23 §12 for the video review, docs/24 §10 for the profile reviews, docs/27 §9 for the brand). Report any deviation
+   activity, docs/16 §14 for search, docs/17 §12 for new post, docs/18 §11 for account, docs/19 §11 for the admin, docs/20 §11 for coupons & events, docs/21 §13 for convert to business, docs/23 §12 for the video review, docs/24 §10 for the profile reviews, docs/27 §9 for the brand, docs/28 §9 for notifications). Report any deviation
    instead of silently changing the design.
 ```
 
@@ -321,12 +330,12 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
 
 1. **Put the handoff next to the code.** Copy `design-handoff/` into the root of the mobile app repository (or add this repository as a git submodule) so the agent can read the docs and open the screenshots.
 2. **Start Claude Code in the app repository** (`claude` in a terminal at the repo root, or a Claude Code session on claude.ai/code with the app repo attached).
-3. **Plan first.** Paste the prompt above and ask for a plan before code: theme mapping (tokens → theme), the component list C1–C106 with where each will live, and the screen order. Review the plan, then let it implement.
+3. **Plan first.** Paste the prompt above and ask for a plan before code: theme mapping (tokens → theme), the component list C1–C109 with where each will live, and the screen order. Review the plan, then let it implement.
 4. **One phase per session / pull request.** Use these follow-up prompts in order and review each PR against the screenshots before starting the next:
 
    | Phase | Prompt to paste |
    |---|---|
-   | 1 · Theme + components | "Phase 1: map tokens.json into the theme and build components C1–C106 from docs/03 with previews at 360, 390 and 430 width. No screens yet." |
+   | 1 · Theme + components | "Phase 1: map tokens.json into the theme and build components C1–C109 from docs/03 with previews at 360, 390 and 430 width. No screens yet." |
    | 2 · Host tools | "Phase 2: build HS1–HS4 and HR1–HR4 (docs/04, flow C in docs/05). Match screenshots/*/hs*.png and hr*.png." |
    | 2b · Team | "Phase 2b: build the Team page exactly as docs/12-team.md: TM1 team list grouped Active / Paused / Invites with one pinned Invite to team, TM2 invite-by-username sheet, TM3 team member (Active / Paused, services checklist = Who does it, Remove, Save changes). Replace the existing Team screen. Wire HP Team tile → TM1. Data per docs/06 (Team member, Team invite). Done = docs/12 §8 at small, medium and large." |
    | 2c · Customers & rewards | "Phase 2c: build the Customers & rewards page exactly as docs/13-customers-rewards.md: CR1 People tab (group tiles, pick people, Send reward), CR2 New reward (live ticket, 40-char message, duration chips), CR3 sent, CR4 Rewards tab (automatic rules with switches, sent rewards with Used by), CR5–CR8 the 4-step monthly rule (When on the F4 week strip, Who from visits in the month before the send, Reward, Check and turn on), CR9 edit, CR10 details. Replace the existing Customers and Send Loyalty Reward screens. Wire HP Customers tile → CR1. Data and the monthly send logic per docs/06 (Customer, Reward, Automatic reward rule). Done = docs/13 §13 at small, medium and large." |
@@ -347,6 +356,7 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    | 16 · Map labels and places | "Phase 16: build the map's labels and places exactly as docs/25-map.md, on the existing Map tab (do not change the map, its pins or the bottom nav). MP1: the pill floats 24 above the nav and shows only the labels with places in view, in the order Food & Drinks · Accommodations · Entertainment, each with its icon, its name and the count at the icon's corner (99+ from 100); with none, it is hidden. A label opens MP2: the places as avatars, 3 per row, nearest first, with one sticker at most, the name, the rating and the distance; the sheet keeps its height, scrolls and keeps loading; dragged up it stops 44 below the top, × brings it back, ← shows the pill again; a place opens PF1 / PS1 / PA1. Match screenshots/*/mp*.png." |
    | 17 · Areas | "Phase 17: build Areas in Search exactly as docs/26-areas.md. AR1: Search starts with Near you, the area the person is in (a static picture of the map, not a live map) with the three labels and counts; the area name opens its profile. AR2 / AR5: areas come before places in the All tab, each with its kind and the area it is in, then “<area> is part of” the area above; the same name is grouped, the smaller first. AR3 / AR4 / AR6: one profile for every area: kind badge, “<Kind> · <area it is in>”, the labels added up, Open map (black, full width, no Follow); Inside (one section per kind, two biggest, See all) or Places for the smallest. Open map opens that area's map fitted to its border with the pill and sheet of docs/25-map.md. Bottom bar: the chosen option, NB1 (Activity) or NB2 (Reservations), takes the Map slot. Match screenshots/*/ar*.png and nb*.png." |
    | 18 · Brand | "Phase 18: add the brand exactly as docs/27-brand.md, using the files in design-handoff/assets/brand/ as they are. App icon: iOS AppIcon.appiconset (light, dark, tinted); Android adaptive icon with the monochrome layer, and delete the template icons. Loading screen SP1: Android core-splashscreen theme, iOS UILaunchScreen with the SplashBackground colour and SplashLogo image. Website: the favicon tags and the logo in the top bar; admin: icon.svg. Match screenshots/*/sp1-loading.png and screens/reference/brand-*.html." |
+   | 19 · Notifications | "Phase 19: build the Notifications page NT1 exactly as docs/28-notifications.md. Three groups: Always on (Booking updates with the lock pill, no switch), You choose (Reminders, Review requests, Rewards & offers: icon tile 44, name and one line, the 52 × 32 switch, ink when on; off turns the tile grey; a switch saves when flipped), Quiet hours (switch row, the noon-to-noon day bar with the sun and the dark quiet part with the moon, Start / End boxes with the 24-hour time picker, Time zone, Save quiet hours; off greys the bar, times and time zone at 0.4). Booking updates are always sent; the other three never while off or during quiet hours (rule A30). Check at 360, 390 and 430." |
 
 5. **Verify every phase visually.** Run on an iPhone SE / 15 / 15 Pro Max simulator and 360 / ~393 / ~430-wide Android emulators, take screenshots, put them next to `screenshots/<size>/<id>.png` (overlay at 50 %), and go through `docs/09-acceptance-checklist.md`. Ask the agent to attach the screenshots and list any deviation in the PR description.
 6. **Keep open questions open.** If the agent hits anything in `docs/10-open-questions.md` (for example validation errors on TB3 or R3 offers), it adds a TODO and asks; it does not design it.
