@@ -53,6 +53,10 @@ Machine-readable values: [`../tokens.json`](../tokens.json). Map them once into 
 | `notify.reward` | `#FFC94D` | Notifications: the Rewards & offers tile when on; the moon of Quiet hours |
 | `notify.day` / `notify.dayIcon` | `#FFF1CC` / `#B98500` | Notifications: the day part of the quiet hours bar / its sun |
 | `notify.switchOff` | `#D6D2DD` | Notifications: the switch track when off (on is `action.primary`) |
+| `plan.appCard` | coral glow (`rgba(255,90,79,.5)` at the top right, 52 %) over `#2D2A34` → `#131117` (150°) | Merg cards: the In-app card |
+| `plan.phoneCard` | `#FFF1EE` → `#FFE2DC` (150°) | Merg cards: the By phone card |
+| `plan.recommended` | `#FFC94D` | Merg cards: the Recommended pill, the Rewards tile and the dot of the m mark |
+| `plan.tint` / `plan.icon` | `#FFE9E6` / `#E8403A` | What you get (C88): the In-app row tiles and icons |
 
 ## Typography
 - Family: **Roboto** on Android, **system (SF Pro)** on iOS. Weights 400 / 500 / 600 / 700 / 800.

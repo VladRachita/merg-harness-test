@@ -3212,27 +3212,26 @@
       "id": "BC5B-bookings",
       "area": "convert-to-business",
       "title": "Convert to Business · How do you take bookings?",
-      "purpose": "Step 2, its own screen after the details form: In-app and By phone as two cards with what each covers; In-app picked; drawn taller.",
-      "canvas": "https://claude.ai/artifact/Vwih7Qv5GPRzwhYsL6zS6x",
-      "source": "BC2-Booking-A.dc.html",
+      "purpose": "Step 2, its own screen after the details form: In-app and By phone as two Merg cards, In-app in front; tap the card at the back and it slides to the front, with what it gives you under it and Continue with <plan>.",
+      "source": "BP-2-Convert.dc.html",
       "files": {
         "small": {
           "html": "screens/small/bc5b-bookings.html",
           "png": "screenshots/small/bc5b-bookings.png",
           "width": 360,
-          "height": 1340
+          "height": 1098
         },
         "medium": {
           "html": "screens/medium/bc5b-bookings.html",
           "png": "screenshots/medium/bc5b-bookings.png",
           "width": 390,
-          "height": 1284
+          "height": 1036
         },
         "large": {
           "html": "screens/large/bc5b-bookings.html",
           "png": "screenshots/large/bc5b-bookings.png",
           "width": 430,
-          "height": 1230
+          "height": 1036
         }
       },
       "links_to": [
@@ -3244,32 +3243,61 @@
       "id": "BC5BP-bookings-phone",
       "area": "convert-to-business",
       "title": "Convert to Business · How do you take bookings? · By phone",
-      "purpose": "BC5B with By phone picked: what is included and not included, and the required phone number people will call; drawn taller.",
-      "canvas": "https://claude.ai/artifact/Vwih7Qv5GPRzwhYsL6zS6x",
-      "source": "BC2-Booking-A-Phone.dc.html",
+      "purpose": "BC5B with By phone in front: what By phone gives you and the required phone number people will call; Continue with By phone.",
+      "source": "BP-2-Phone.dc.html",
       "files": {
         "small": {
           "html": "screens/small/bc5bp-bookings-phone.html",
           "png": "screenshots/small/bc5bp-bookings-phone.png",
           "width": 360,
-          "height": 1477
+          "height": 1087
         },
         "medium": {
           "html": "screens/medium/bc5bp-bookings-phone.html",
           "png": "screenshots/medium/bc5bp-bookings-phone.png",
           "width": 390,
-          "height": 1421
+          "height": 1049
         },
         "large": {
           "html": "screens/large/bc5bp-bookings-phone.html",
           "png": "screenshots/large/bc5bp-bookings-phone.png",
           "width": 430,
-          "height": 1367
+          "height": 1029
         }
       },
       "links_to": [
         "bc5-details",
         "bc6-hours"
+      ]
+    },
+    {
+      "id": "BK1-bookings-settings",
+      "area": "host-profile",
+      "title": "Host · Bookings (how you take bookings)",
+      "purpose": "The host changes the booking plan, once a month: By phone is the plan now (Now), In-app in front with Switch to In-app; with By phone in front the button is greyed out, By phone is your plan now. No bookings at the bottom.",
+      "source": "BP-2-Settings.dc.html",
+      "files": {
+        "small": {
+          "html": "screens/small/bk1-bookings-settings.html",
+          "png": "screenshots/small/bk1-bookings-settings.png",
+          "width": 360,
+          "height": 1128
+        },
+        "medium": {
+          "html": "screens/medium/bk1-bookings-settings.html",
+          "png": "screenshots/medium/bk1-bookings-settings.png",
+          "width": 390,
+          "height": 1066
+        },
+        "large": {
+          "html": "screens/large/bk1-bookings-settings.html",
+          "png": "screenshots/large/bk1-bookings-settings.png",
+          "width": 430,
+          "height": 1066
+        }
+      },
+      "links_to": [
+        "hp-profile"
       ]
     },
     {
