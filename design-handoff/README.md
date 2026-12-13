@@ -60,6 +60,16 @@ Read in this order, then build:
 
 ## What's new in this update
 
+- **How do you take bookings? · Merg cards** — the booking step of Convert to Business (`BC5B`, `BC5BP`) now shows each plan as a **Merg card**, and the host gets **Bookings** (`BK1`) to change the plan later:
+  - **In-app** (dark, Recommended, Free) and **By phone** (soft coral, Free) are two cards in a stack, each with the logo mark, a row of icons (Book · Accept · Confirm · Rewards / Call · Number · Agenda) and "People see Book / Call". The card in front is the choice; **tap the card at the back and it slides to the front**.
+  - Under the stack, **What you get** for the card in front. In-app includes rewards for your customers (by hand or every month). With By phone in front, the required **Phone number people will call** closes the list, as before.
+  - In-app is in front when the step opens. The bottom bar reads "You can change this once a month" and **Continue with In-app** / **Continue with By phone** (→ BC6).
+  - `BK1` **Bookings** (from Bookings in HP's Quick Actions): **Now** on the current plan; **Switch to <plan>** with the other plan in front, or greyed out "<plan> is your plan now"; "Once a month · last change on <date>"; **No bookings** at the bottom (what it opens is not designed, #62).
+
+  Spec: [`docs/21-business-conversion.md`](docs/21-business-conversion.md) §6a and §6b. Small / medium / large references (BC5B and BC5BP replaced, BK1 new); C87 and C88 are now the Merg card and What you get; `plan.*` colours in `docs/02` and `tokens.json`; `bookingChannelChangedAt` in `docs/06`; rule A31 in the backend contract.
+
+### Earlier updates
+
 - **Brand · the logo merg.** — Idea 1 from the logo ideas is the logo. **Use the files in `assets/brand/` as they are**:
   - **logo**: the drawn letters "merg" and the dot (the full stop). Ink with a coral dot on light; white with a sun dot on coral and dark; one colour. Clear space, smallest sizes and what not to do are in `screenshots/reference/brand-logo.png`.
   - **app icon**: the coral icon with the white m and the sun dot.
@@ -71,8 +81,6 @@ Read in this order, then build:
   - The website top bar and the admin top bar now use the logo files (`docs/22`, `docs/19`).
 
   Spec: [`docs/27-brand.md`](docs/27-brand.md). `color.logo` in `tokens.json` and `docs/02`: only for the logo, never for app buttons or accents. The other logo ideas stay on the canvas; only Idea 1 is in this handoff.
-
-### Earlier updates
 
 - **Notifications (account)** — one page where a signed-in person picks what Merg sends them, in three groups:
   - **Always on**: Booking updates (accepted, declined or cancelled), with a lock and no switch, so people know they always get them, even during quiet hours.
@@ -246,11 +254,12 @@ Read in this order, then build:
 - Small / medium / large references for all of the above; new tokens `color.calendar.*`, `color.offer.*` and radii for calendar cells, day tile and offer cards.
 - Booking form: **First name and Last name are two fields** on one row (never "Full name").
 
-## Screen inventory (127 phone screens × 3 sizes + 3 desktop screens)
+## Screen inventory (128 phone screens × 3 sizes + 3 desktop screens)
 
 | Area | Screens |
 |---|---|
 | Host — own profile | `HP-profile` |
+| Host — bookings (the plan) | `BK1-bookings-settings` |
 | Host — services (video first) | `HS1-services-list`, `HS2-add-video`, `HS3-service-details`, `HS4-edit-service` |
 | Host — rooms (video first) | `HR1-rooms-list`, `HR2-add-video`, `HR3-room-details`, `HR4-edit-room` |
 | Host — team | `TM1-team-list`, `TM2-invite`, `TM3-team-member` |
@@ -310,7 +319,8 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    see docs/23-video-review.md) → public search
    (SR1 → SR6, see docs/16-search.md) → map labels and places (MP1 → MP2, see docs/25-map.md) → areas (AR1 → AR6, see docs/26-areas.md) → new post (NP1 → NP4, EP1 → EP2, see docs/17-new-post.md) → account
    (AU1 → AU5, see docs/18-account.md) → notifications (NT1, see docs/28-notifications.md) → convert to business (BC1 → BC7 with the BC3 / BC4 category
-   states, see docs/21-business-conversion.md). The admin dashboard (AD1 → AD3, web, see
+   states and the Merg cards on BC5B / BC5BP, see docs/21-business-conversion.md) → the host's Bookings
+   (BK1, see docs/21 §6b). The admin dashboard (AD1 → AD3, web, see
    docs/19-admin.md) is a separate web app: build it after the mobile app, or in its own repository.
    The brand (app icon, loading screen SP1, logo; see docs/27-brand.md) is its own step and touches
    no other screen: copy the files in design-handoff/assets/brand/ as they are.
@@ -357,6 +367,7 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    | 17 · Areas | "Phase 17: build Areas in Search exactly as docs/26-areas.md. AR1: Search starts with Near you, the area the person is in (a static picture of the map, not a live map) with the three labels and counts; the area name opens its profile. AR2 / AR5: areas come before places in the All tab, each with its kind and the area it is in, then “<area> is part of” the area above; the same name is grouped, the smaller first. AR3 / AR4 / AR6: one profile for every area: kind badge, “<Kind> · <area it is in>”, the labels added up, Open map (black, full width, no Follow); Inside (one section per kind, two biggest, See all) or Places for the smallest. Open map opens that area's map fitted to its border with the pill and sheet of docs/25-map.md. Bottom bar: the chosen option, NB1 (Activity) or NB2 (Reservations), takes the Map slot. Match screenshots/*/ar*.png and nb*.png." |
    | 18 · Brand | "Phase 18: add the brand exactly as docs/27-brand.md, using the files in design-handoff/assets/brand/ as they are. App icon: iOS AppIcon.appiconset (light, dark, tinted); Android adaptive icon with the monochrome layer, and delete the template icons. Loading screen SP1: Android core-splashscreen theme, iOS UILaunchScreen with the SplashBackground colour and SplashLogo image. Website: the favicon tags and the logo in the top bar; admin: icon.svg. Match screenshots/*/sp1-loading.png and screens/reference/brand-*.html." |
    | 19 · Notifications | "Phase 19: build the Notifications page NT1 exactly as docs/28-notifications.md. Three groups: Always on (Booking updates with the lock pill, no switch), You choose (Reminders, Review requests, Rewards & offers: icon tile 44, name and one line, the 52 × 32 switch, ink when on; off turns the tile grey; a switch saves when flipped), Quiet hours (switch row, the noon-to-noon day bar with the sun and the dark quiet part with the moon, Start / End boxes with the 24-hour time picker, Time zone, Save quiet hours; off greys the bar, times and time zone at 0.4). Booking updates are always sent; the other three never while off or during quiet hours (rule A30). Check at 360, 390 and 430." |
+   | 20 · Merg cards | "Phase 20: rebuild How do you take bookings? (BC5B / BC5BP) and build Bookings (BK1) exactly as docs/21-business-conversion.md §6a and §6b. Two Merg cards (C87) in a stack: the card in front at 58, the card at the back at 0 showing its top row; tapping the back card slides both in 0.45 s; In-app in front when BC5B opens. What you get (C88) follows the card in front; with By phone in front on BC5B the required Phone number people will call closes it. Bottom bar: 'You can change this once a month' and Continue with <plan> (BC5B), or 'Once a month · last change on <date>' and Switch to <plan> / greyed out '<plan> is your plan now' (BK1). BookingChannelChange once a month (rule A31). Check at 360, 390 and 430." |
 
 5. **Verify every phase visually.** Run on an iPhone SE / 15 / 15 Pro Max simulator and 360 / ~393 / ~430-wide Android emulators, take screenshots, put them next to `screenshots/<size>/<id>.png` (overlay at 50 %), and go through `docs/09-acceptance-checklist.md`. Ask the agent to attach the screenshots and list any deviation in the PR description.
 6. **Keep open questions open.** If the agent hits anything in `docs/10-open-questions.md` (for example validation errors on TB3 or R3 offers), it adds a TODO and asks; it does not design it.

@@ -13,7 +13,9 @@ BusinessProfile {
   address: { line: "Bulevardul Cazare Brasov 1", city?, lat, lng },   // map + copy
   openingHours: WeeklyHours,                        // SERVICES, FOOD_BEVERAGE
   checkIn?: "14:00", checkOut?: "11:00",            // ACCOMMODATION (About hours cell)
-  priceLevel: 1 | 2 | 3 | 4                         // Budget, Moderate, Expensive, Luxury
+  priceLevel: 1 | 2 | 3 | 4,                        // Budget, Moderate, Expensive, Luxury
+  bookingChannel: "IN_APP" | "PHONE",                // Book (IN_APP) or Call (PHONE) on the profile and videos; changed in Bookings (BK1)
+  bookingChannelChangedAt?: datetime                 // "Once a month · last change on <date>" (BK1)
 }
 ```
 
@@ -318,7 +320,7 @@ BusinessApplicationRequest {
   offers: ("VEGAN" | "PET_FRIENDLY" | "CHILD_FRIENDLY" | "TERRACE" | "OUTDOOR_DINING" | "FAMILY" | "ROMANTIC")[],  // 0–6, FOOD_BEVERAGE and ACCOMMODATION only
   name: "Bella's Cafe",                                      // Business Name
   phone?: { countryCode: "+40", number: "722123456" },       // Phone Number (BC5; optional, required when bookingChannel is PHONE)
-  bookingChannel: "IN_APP" | "PHONE",                        // How do you take bookings? (BC5B)
+  bookingChannel: "IN_APP" | "PHONE",                        // How do you take bookings? (BC5B): the Merg card in front
   priceLevel: 1 | 2 | 3 | 4,                                 // Price Range
   address: { line, city, lat, lng },                         // picked on the map
   maxPartySize: 8,                                           // Max Capacity per Reservation, whole number ≥ 1
@@ -331,7 +333,7 @@ BusinessApplicationRequest {
   termsAccepted: true, termsVersion: "2026-10"               // required to send
 }
 ```
-- **Defaults:** no category, place type or booking channel; offers empty; every day open 09:00–17:00.
+- **Defaults:** no category or place type; the booking channel starts on `IN_APP` (In-app is the card in front); offers empty; every day open 09:00–17:00.
 - **Draft:** the app keeps the answers while the person moves between the overview and the steps.
 - **Changing the category** clears `placeType` and `offers`.
 - **Send:** Create Business Account sends the request once the three steps are done and both agreements are ticked (`notifyWhenProcessed` is also needed to send, as designed).
@@ -345,6 +347,7 @@ BusinessApplicationRequest {
   - `category`, `subcategoryLabel` = the place type label, `phone`, `address`, `openingHours`, `priceLevel`;
   - the offers become profile tags (where they show on the public profile is not designed);
   - `bookingChannel` sets the profile's booking default.
+- **Bookings (BK1):** `BookingChannelChange { bookingChannel }` changes `BusinessProfile.bookingChannel` and sets `bookingChannelChangedAt`; allowed once a month (rule A31).
 - **Rejected:** the person is told the reason.
 - **Checks on the server, as in the app:**
   - every * field is present;

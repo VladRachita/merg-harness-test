@@ -65,7 +65,7 @@ Types: `string`, `int`, `bool`, `money` = `{ amount: number, currency: "RON" }`,
 | Account · Notifications | `NT1-notifications` |
 | Admin · Dashboard (web) | `AD1-reviews`, `AD2-analytics`, `AD3-host-approval` |
 | Host · Coupons & events (create) | `OF1-pick-video` … `OF13-event-check` |
-| Account · Convert to Business | `BC1-overview`, `BC2-legal`, `BC3*-category`, `BC4*-place-type`, `BC5-details`, `BC5B*-bookings`, `BC6-hours`, `BC7-ready` |
+| Account · Convert to Business | `BC1-overview`, `BC2-legal`, `BC3*-category`, `BC4*-place-type`, `BC5-details`, `BC5B*-bookings`, `BC6-hours`, `BC7-ready`; later, the host's `BK1-bookings-settings` |
 | Website · Landing page | `LP1-landing-desktop`, `LP2-landing-phone` |
 
 Start with the **quick index** below (what each screen reads and sends). Then each page in detail, then: **§A** rules and jobs the backend runs · **§B** gaps to decide · **§C** entity and field index.
@@ -291,7 +291,8 @@ Full detail per screen is in the page sections below. ⚠ = a gap listed in §B.
 | `BC3*-category` | the three categories (fixed) | — (draft) |
 | `BC4*-place-type` | the category's place types and offers (fixed lists) | — (draft) |
 | `BC5-details` | country codes; the price levels ⚠; the map (OpenStreetMap) and address search | — (draft) |
-| `BC5B-bookings`, `BC5BP-bookings-phone` | the phone from BC5 (to fill the By phone field) | — (draft) |
+| `BC5B-bookings`, `BC5BP-bookings-phone` | the phone from BC5 (to fill the By phone field) | — (draft: `bookingChannel` = the card in front when Continue is tapped) |
+| `BK1-bookings-settings` | `BusinessProfile{bookingChannel, bookingChannelChangedAt}` | Switch to <plan>: `BookingChannelChange{bookingChannel}` (once a month, A31) |
 | `BC6-hours` | — | — (draft) |
 
 **Website · Landing page** — static, no API.
@@ -1935,18 +1936,32 @@ A signed-in person who is not a host yet sends an application to become one. Ful
 
 **Actions:** **Continue** → BC5B. (The reference still shows How do you take bookings? and Continue to Hours; that question is now BC5B.)
 
-### Screen 9b · How do you take bookings? (`BC5B-bookings`, board *2.4 · How you take bookings — In-app*; `BC5BP-bookings-phone`, board *2.4 · How you take bookings — By phone*)
+### Screen 9b · How do you take bookings? (`BC5B-bookings`, board *Merg cards — Convert to Business, In-app in front*; `BC5BP-bookings-phone`, board *Merg cards — Convert to Business, By phone in front*)
 
-**Elements displayed:** fixed copy explaining each option (`21-business-conversion.md` §6a); nothing comes from the backend.
+**Elements displayed:** fixed copy on the two Merg cards and the list under them (`21-business-conversion.md` §6a); nothing comes from the backend but the phone from BC5.
 
 **Inputs**
 
 | Input | Type | Rules |
 |---|---|---|
-| How do you take bookings? | `IN_APP \| PHONE` | Required. No default. |
-| Phone number people will call (By phone only) | `{ countryCode, number }` | Required when `PHONE`. Same field as BC5's Phone Number (filled from it; edits it). Format ⚠ B31. |
+| How do you take bookings? | `IN_APP \| PHONE` | The Merg card in front. In-app is in front when the step opens. |
+| Phone number people will call (By phone in front only) | `{ countryCode, number }` | Required when `PHONE`. Same field as BC5's Phone Number (filled from it; edits it). Format ⚠ B31. |
 
-**Actions:** **Continue to Hours** → BC6.
+**Actions:** **Continue with In-app** / **Continue with By phone** → BC6.
+
+### Screen 12 · Bookings (`BK1-bookings-settings`, board *Merg cards — Bookings settings, By phone now, In-app in front*) — the host, after approval
+
+**Opens with:** the host's business (from **Bookings** in HP's Quick Actions).
+
+**Elements displayed**
+
+| Element | Field | Type | Notes |
+|---|---|---|---|
+| Now (on the current plan's card) | `BusinessProfile.bookingChannel` | `IN_APP \| PHONE` | The other plan's card is in front when the screen opens (the reference: By phone now, In-app in front). |
+| "Once a month · last change on <date>" | `BusinessProfile.bookingChannelChangedAt` | `datetime` | Date formatted in the app. |
+| The cards and What you get | — | fixed | As on BC5B. |
+
+**Actions:** **Switch to <plan>** → `BookingChannelChange{ bookingChannel }` (once a month, A31); with the current plan in front the button is greyed out ("<plan> is your plan now"). **No bookings** → not designed (open question #62).
 
 ### Screen 10 · Operating hours (`BC6-hours`, board *3 · Operating hours*)
 
@@ -2171,6 +2186,7 @@ The MVP website: one static page (1440 × 900 on a computer, full scroll on a ph
 | A28 | **Map labels and places** | `MapLabelsQuery` counts the approved businesses whose location is inside `bounds`, per category, and returns only the categories with at least one. `MapPlacesQuery` lists the approved businesses of one category inside `bounds`, nearest to `from` first (then by name), with a cursor. **Offer on a place:** its active coupon with the biggest discount, else its next active event, else none. **Rating:** as A27. The client runs both again when the map stops moving. | MP1–MP2U |
 | A29 | **Areas** | Areas come from official administrative boundaries, loaded per country with its kinds (RO: județ → COUNTY, municipiu → CITY, oraș → TOWN, comună → COMMUNE, sat → VILLAGE). Each approved business gets the smallest area that contains its location (at approval and when its address changes); `counts` add up over everything inside. **Search:** case- and accent-insensitive on `name` and `altNames`; areas before places in the All tab; only areas with places; the same name grouped, the smaller first, each with the area it is in. **Near you:** the smallest area with places that contains the person. **Inside:** per kind, the two with the most places; See all by places with a cursor. | AR1–AR6 |
 | A30 | **Notifications** | Booking updates (accepted, declined, auto-declined, cancelled) are always sent, at any hour. **Reminders** (one hour before `start`), **Review requests** (after a reservation becomes DONE) and **Rewards & offers** (a reward grant created for the person) are sent only when the matching `NotificationSettings` field is on. While `quietHours.enabled`, none of these three is sent between `start` and `end` in `quietHours.timeZone` (end before start = overnight). | NT1, RV*, MA*, CR* |
+| A31 | **Booking plan, once a month** | `BookingChannelChange` sets `BusinessProfile.bookingChannel` (`IN_APP` → Book, `PHONE` → Call on the profile and videos) and `bookingChannelChangedAt`. Allowed when the last change was a month or more ago; the server refuses an earlier change (what BK1 shows then is open question #62). Changing to `PHONE` needs `BusinessProfile.phone`. | BK1, BC5B |
 
 ---
 
@@ -2216,7 +2232,7 @@ The MVP website: one static page (1440 × 900 on a computer, full scroll on a ph
 
 | Entity | Fields used by the screens | Used on |
 |---|---|---|
-| **BusinessProfile** | `id`, `handle`, `name`, `verified`, `category`, `subcategoryLabel?`, `avatarUrl?`, `stats { posts, followers, following⚠, rating?, reviewsCount }`, `phone`, `address { line, city, lat, lng }`, `openingHours`, `checkIn?`, `checkOut?`, `priceLevel`, `timeZone⚠`, currency | HP, PA1, PS1, PF1, PA2, R1–R3, F1–F4, TB1–TB4, MA4–MA6, SR3, SR5, NP4 |
+| **BusinessProfile** | `id`, `handle`, `name`, `verified`, `category`, `subcategoryLabel?`, `avatarUrl?`, `stats { posts, followers, following⚠, rating?, reviewsCount }`, `phone`, `address { line, city, lat, lng }`, `openingHours`, `checkIn?`, `checkOut?`, `priceLevel`, `timeZone⚠`, currency, `bookingChannel IN_APP\|PHONE`, `bookingChannelChangedAt?` | HP, PA1, PS1, PF1, PA2, R1–R3, F1–F4, TB1–TB4, MA4–MA6, SR3, SR5, NP4 |
 | **Viewer state** | `isFollowing⚠`, `hasLiked⚠` (per video), signed-in `userId` + role⚠ | PA1, PS1, PF1, PA2, R2, F2, TM1 |
 | **Video** | `id`, `url`, `thumbnailUrl`, `durationSec`, `views`, `publishedAt`, `likes` | HS1–HS4, HR1–HR4, PA1, PA2, PS1, R1, R2, F1, F2, CE1, SR3, SR4, SR6 |
 | **Service** | `id`, `name`, `shortDescription`, `category⚠ form`, `price { amount, currency, unit VISIT\|PERSON, from⚠ form }`, `durationMin`, `peoplePerBooking`, `included[]`, `notIncluded[]`, `notAllowed[]`, `teamMemberIds[]`, `video?`; categories list for R1 / F1 tiles: `{ category, count, imageUrl⚠ }` | HS1–HS4, PS1, R1–R3, SV, F1–F4, TM3, RV*, MA*, SR3, SR4, NP4 |

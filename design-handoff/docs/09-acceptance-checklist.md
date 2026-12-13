@@ -89,7 +89,8 @@ Use this for every screen before calling it done.
 - [ ] **BC2**: CUI (numeric, "RO" allowed) and the certificate photo under "Before you upload"; Continue to Business Info opens BC3.
 - [ ] **BC3 / BC4**: one category (C71), its place types 3 per row with the others at 0.4, "What do you offer?" 5 per row for Food & Beverage and Accommodation; names never overflow their tile.
 - [ ] **BC5**: the details form in order (without How do you take bookings?), the map picker, "n / 1000", Continue → BC5B; **BC6**: seven days with 24-hour pickers and a switch.
-- [ ] **BC5B / BC5BP**: How do you take bookings? on its own step: the In-app and By phone cards (C87) with what each covers (C88), one picked and the other at 0.4; By phone asks the phone number people will call.
+- [ ] **BC5B / BC5BP**: How do you take bookings? on its own step: two Merg cards (C87), In-app in front when it opens; tapping the card at the back slides it to the front and changes What you get (C88) and the button (Continue with <plan>); By phone in front asks the phone number people will call.
+- [ ] **BK1**: Bookings with Now on the current plan; Switch to <plan>, or greyed out "<plan> is your plan now"; "Once a month · last change on <date>"; No bookings at the bottom.
 - [ ] Everything in `21-business-conversion.md` §13 (definition of done).
 - [ ] **LP1** (website, computer): one screen at 1440 × 900: label, headline, lead, official store badges, the QR card; the phone picture from `assets/landing/` on the right; footer.
 - [ ] **LP2** (website, phone): headline and both store buttons in the first screen at 360, 390 and 430; the phone picture full width under them; no QR.

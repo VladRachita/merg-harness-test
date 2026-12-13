@@ -63,3 +63,4 @@
 | 59 | Deals at accommodation places | SR3, SR6 | Accommodation is Call only, so its coupons and events cannot be booked in the app. Proposal: they are not shown in search. Confirm. |
 | 60 | Matching | SR1–SR6 | Proposal: ignore diacritics ("brasov" finds "Brașov") and allow small typos. Not decided. |
 | 61 | Deal → which service | SR3, SR6 → F4C / F4E | F4C / F4E open on one service, but a coupon or event can apply to several (`appliesTo.serviceIds`). Proposal: with one service, open on it; with several, open the place's services list (F1) showing only those. Decide. |
+| 62 | Bookings: not drawn | BK1 | What **No bookings** opens; what Switch to <plan> shows before a month has passed since the last change; switching from In-app to By phone here (the phone number, as on BC5BP); what the host sees after Switch. Not designed. |

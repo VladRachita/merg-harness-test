@@ -565,10 +565,13 @@ Counter 1/3 → three step cards (C74): **Legal Documents** "Step 1 of 3 • Qui
 How do you take bookings? now has its own step: build BC5 without it, with **Continue** (→ BC5B).
 
 ### BC5B-bookings · How do you take bookings? (drawn taller)
-"**Business Information** · Step 2 of 3 • Quick & Easy" · **How do you take bookings?** * "Pick how people reserve with you. Here is what each one covers." → C87 **In-app** (picked) "People book in Merg. You answer in Reservations." · MERG DOES IT FOR YOU: six C88 rows (Book button · Requests in Reservations · Confirmations and cancellations · Today's reservations · Visits counted · Coupons and rewards) · "You: answer each request within 24 hours." → C87 **By phone** at 0.4 (Included · Not included · "You: answer calls…") → "You can change this anytime from booking settings" · **Continue to Hours** (→ BC6).
+"**Business Information** · Step 2 of 3 • Quick & Easy" · **How do you take bookings?** * "Each plan is a card. The one in front is yours." → two C87 Merg cards: **By phone** at the back, **In-app** in front (Recommended · Free · "People book in Merg. Rewards bring them back." · Book · Accept · Confirm · Rewards · People see **Book**) → "Tap a card to bring it to the front" → C88 WITH IN-APP (six rows, "You: answer each request within 24 hours.") → "You can change this once a month" · **Continue with In-app** (→ BC6).
 
-### BC5BP-bookings-phone · How do you take bookings? · By phone picked
-BC5B with **By phone** picked and In-app at 0.4: INCLUDED (Call button · Your number on your events · Nothing to answer in the app) · NOT INCLUDED (Requests, confirmations and the day's list · Visit counts, regulars and automatic rewards · Coupons and rewards taken off at booking) · "You: answer calls and note each booking yourself." · **Phone number people will call** * (🇷🇴 +40, "e.g., 722 123 456").
+### BC5BP-bookings-phone · How do you take bookings? · By phone in front
+BC5B after tapping By phone: **By phone** in front ("People call you. You write it down." · Call · Number · Agenda · People see **Call**) → WITH BY PHONE (three rows, "You: answer calls and note each booking yourself.", **Phone number people will call** * 🇷🇴 +40 "e.g., 722 123 456") → **Continue with By phone** (→ BC6).
+
+### BK1-bookings-settings · Bookings (the host changes the plan)
+← **Bookings** → **How do you take bookings?** "Each plan is a card. The one in front is yours." → **By phone** · Now at the back, **In-app** in front → WITH IN-APP → "Don't want bookings? **No bookings** hides the Book and Call buttons." › → "Once a month · last change on 2 November" · **Switch to In-app**. With By phone in front: the button is greyed out, "By phone is your plan now".
 
 ### BC6-hours · Operating hours
 "**Business Hours** · Step 3 of 3 • Almost done!" · **When are you open for customers?** · "Select your operating hours" → hours card (C82): Monday–Sunday, 09:00 to 17:00, a switch each (Sunday closed in the sample) → **Continue** (→ BC7).

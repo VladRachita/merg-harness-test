@@ -70,6 +70,9 @@ Build these once and reuse them. Values are for the **medium** phone (390 × 844
 | Booking updates (notifications) | `calendar-check` | Always on | `lock` |
 | Reminders / Review requests | `clock` / `star` | Rewards & offers | `gift` |
 | Quiet hours · Start / End | `moon` / `sun` | Time zone | `globe` + `chevron-down` |
+| Merg card · Book / Accept | `calendar-check` / `inbox` | Merg card · Confirm / Rewards | `message-square-check` / `gift` |
+| Merg card · Call / Number / Agenda | `phone` / `calendar` / `notebook-pen` | What you get · visits / coupons | `users` / `tag` |
+| Once a month (bottom bar) | `calendar` | No bookings | `chevron-right` |
 
 Stroke 1.8 at 20–26 px, 2–2.4 at 12–16 px. Filled: play, phone, star, more dots.
 
@@ -518,25 +521,22 @@ Optional "Brand" tone: tile `#EEEAFD`, icon `#5B3FD6`. Default is Mono.
 - Closed (switch off): the day `text.tertiary`, the times at 0.4. Time buttons open the platform time picker, 24-hour.
 - Seen in: BC6. Full spec: `21-business-conversion.md` §7.
 
-## 87. Booking choice card
-- A white card, radius 18, 1px `line.card`. Its header is the C71 row and is one radio:
-  - radio 22;
-  - icon circle 44 (picked: ink with a white icon; else `bg.soft`);
-  - the option 16/22 600 and its line 13.5/1.4 `text.body`;
-  - padding 14 (12 on small).
-- Under a `line.rowSeparator` line, the card lists what the option covers:
-  - section labels 12/16 600 capitals, `text.secondary`;
-  - C88 rows;
-  - the "You:" row (`bg.page`, radius 12, `user` 18).
-- Picked: 1px ink border + `elevation.selectionRing`. Not picked: the whole card at 0.4, still tappable.
-- Seen in: BC5B, BC5BP (In-app, By phone). Full spec: `21-business-conversion.md` §6a.
+## 87. Merg card (plan)
+- One card per plan, 222 tall, radius 22, padding `16 18`, clipped: In-app on `plan.appCard` with white text, By phone on `plan.phoneCard` with ink text.
+  - top row 26: the plan 19/700 · **Recommended** (22, `plan.recommended`, ink) · **Now** on the current plan (BK1) · "Free" 16/700 on the right;
+  - the line 15/21 500 (max 250 wide);
+  - the icon row: items 52 wide, tile 34 radius 11 (In-app: white at 14 % with a white icon, Rewards on `plan.recommended`; By phone: white with an ink icon), icon 18, label 11/13 600;
+  - at the bottom: "People see" 13/600 + a white chip (30, radius 10, `calendar-check` / `phone` 14 + Book / Call 13/600), the m mark 46 wide on the right, and a 200 mark at 4.5 % as a watermark.
+- **Stack:** both cards in one box (58 + 222). The card in front sits at 58, the card at the back at 0 with only its top row showing. Each card is one radio; tapping the back card slides both (top, 0.45 s, `cubic-bezier(.2,.8,.2,1)`). Front shadow `0 -6 16 rgba(29,27,34,.10), 0 16 34 rgba(29,27,34,.22)`, back `0 -4 12 rgba(29,27,34,.08)`. The back card is not greyed.
+- Seen in: BC5B, BC5BP, BK1. Full spec: `21-business-conversion.md` §6a.
 
-## 88. Covered row
-- Circle 22:
-  - covered: ink with a white `check` 13;
-  - not covered: `bg.soft` with a `text.tertiary` `minus` 13.
-- Text 14/20: `text.primary` (covered) or `text.secondary` (not covered). Gap 10; rows gap 10.
-- Seen in: BC5B, BC5BP.
+## 88. What you get
+- The list under the stack for the card in front: white card, radius 22, padding 16, gap 12.
+  - "With <plan>" 13/16 700 capitals +0.06em `text.secondary`;
+  - rows: tile 34 radius 11 (In-app `plan.tint` with a `plan.icon` icon; By phone `bg.soft` with an ink icon), icon 17, text 14.5/19 500, gap 12;
+  - the "You:" row (`bg.page`, radius 12, padding `10 12`, `user` 18).
+- On BC5BP the C79 phone field ("Phone number people will call") closes the card.
+- Seen in: BC5B, BC5BP, BK1.
 
 ## 83. Label pill (website)
 - 32 tall, radius 16, padding `0 14 0 12`, `brand.tintBg`, text `brand.tintIcon` 14/18 500; a dot 8 `brand.accent` before the text, gap 8. Not a button.
