@@ -73,6 +73,7 @@ Build these once and reuse them. Values are for the **medium** phone (390 × 844
 | Merg card · Book / Accept | `calendar-check` / `inbox` | Merg card · Confirm / Rewards | `message-square-check` / `gift` |
 | Merg card · Call / Number / Agenda | `phone` / `calendar` / `notebook-pen` | What you get · visits / coupons | `users` / `tag` |
 | Once a month (bottom bar) | `calendar` | No bookings | `chevron-right` |
+| Pin · Food & Beverage / Accommodation | `utensils` / `bed-double` | Pin · Entertainment / Attractions | `sparkles` / `castle` |
 
 Stroke 1.8 at 20–26 px, 2–2.4 at 12–16 px. Filled: play, phone, star, more dots.
 
@@ -641,3 +642,16 @@ Optional "Brand" tone: tile `#EEEAFD`, icon `#5B3FD6`. Default is Mono.
 ## 109. Quiet hours card
 - The Quiet hours switch row (`moon` tile, ink when on) · the **day bar** (40, radius 12, `notify.day` with a sun; the quiet part ink with a moon and "Quiet", placed on a noon-to-noon scale; the start and end times under its edges) · Start / End boxes (time 24/700) · Time zone row (48, `bg.page`) · **Save quiet hours** (primary). Off: everything but the switch row and the button at 0.4.
 - Seen in: NT1. Full spec: `28-notifications.md` §4.
+
+## 110. Pin
+- A tiny app icon with a point: tile 36, radius 9, in the kind's `pin.*` colour; icon 18 (white, ink on Entertainment); the dot 6 in the corner (`pin.dotOnDark`, `pin.dotOnLight` on Entertainment); the point 16 × 8 under it; a 2.5 white edge and the shadow `0 3 8` at 28 %. The tip of the point is the anchor.
+- Tapped: tile 42 with the ink ring (white 2.5, then ink to 5) and the name pill under it. Zoomed out: a 14 tile, radius 4, no icon, dot or point.
+- Bodies in `assets/pins/`. Seen in: `screens/reference/pins.html`. Full spec: `29-pins.md` §2.
+
+## 111. Pin label
+- White pills under the tip: the **name** (tapped; 28, radius 14, 13/600), the **price** (filters on; 24, radius 12, 12.5/700) or the **name and price** on two lines (filters on and tapped). Prices by kind: the price meter, "<n> RON", "from <n> RON".
+- Full spec: `29-pins.md` §3.
+
+## 112. Group pin
+- Many places together: a white tile 44 × 40, radius 10, a 1.5 `pin.groupEdge` edge, the white point, the count 15/700 centred. No colour, no icon.
+- Full spec: `29-pins.md` §4.

@@ -37,7 +37,8 @@ Read in this order, then build:
 25. [`docs/26-areas.md`](docs/26-areas.md) — the full spec of **Areas in Search**: Near you (a picture of the map around you), areas in the search results (with the area they are part of, same names grouped), one profile for every area (county, city, town, commune, village) with Open map, and the two options for the bottom bar without Map.
 26. [`docs/27-brand.md`](docs/27-brand.md) — the **brand**: the logo **merg.** and how to use it, the app icon for iOS (light, dark, tinted) and Android (adaptive, themed), the **loading screen** (`SP1`), the website favicon and the store icons, with where each file goes and its own definition of done.
 27. [`docs/28-notifications.md`](docs/28-notifications.md) — the full spec of the **Notifications** page (Always on: Booking updates · You choose: Reminders, Review requests, Rewards & offers, one switch each · Quiet hours with the sun-and-moon day bar, Start, End, Time zone, Save quiet hours), with its own definition of done.
-28. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
+28. [`docs/29-pins.md`](docs/29-pins.md) — the **pins**: a tiny app icon with a point for four kinds of place (Food & Beverage, Accommodation, Entertainment, Attractions); tapped with the name, with the price when filters are on, zoomed out, and the group pin with how many. Files in `assets/pins/`.
+29. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
 
 ## What is in this folder
 
@@ -52,6 +53,8 @@ Read in this order, then build:
 | `assets/landing/` | The website pictures: the phone picture for computers and for phones (WebP, 1× to 3×, transparent) and the link preview image. **Use these files as they are**; the rules are in `assets/landing/README.md`. Source: `screens/reference/landing-hero.html`. |
 | `assets/brand/` | The logo (SVG and PNG), the app icon (iOS `AppIcon.appiconset`, Android adaptive vectors and PNGs), the loading screen (Android vector + theme, iOS image set, colour and `Info.plist` keys), the website favicon set and the store icons and feature graphics. **Use these files as they are**; the map is in `assets/brand/README.md`, the rules in `docs/27-brand.md`. |
 | `screens/reference/brand-logo.html`, `brand-icons.html` | The logo, clear space, colours and what not to do; every icon and the loading screen, per platform. |
+| `assets/pins/` | The pin bodies: one per kind and state (the pin, tapped, small) and the group pin, as SVG (shapes) and PNG @1x–@3x (shadow baked in), with their anchors. **Use these files as they are**; the rules are in `assets/pins/README.md`. |
+| `screens/reference/pins.html` | Every pin in every state: the pin, tapped (name), filters on (price), filters on and tapped (name and price), zoomed out, many together. |
 | `screens.json` | Manifest: every screen id, title, purpose, files per size, and the screens it links to. |
 | `tokens.json` | Design tokens. |
 | `strings.json` | UI strings in EN, RO, DE, IT, ES, FR taken from the designs. |
@@ -60,6 +63,16 @@ Read in this order, then build:
 
 ## What's new in this update
 
+- **Pins** — how a place is marked, for four kinds of place. Each pin is a tiny app icon: the colour tile, the icon and the dot of **merg.** in its corner, with a point whose tip is the exact spot.
+  - **Kinds:** Food & Beverage (coral, `utensils`), Accommodation (ink, `bed-double`), Entertainment (sun, `sparkles`) and **Attractions** (teal, `castle`; a new kind, #63).
+  - **Tapped:** the pin grows, gets the ink ring, and the name shows in a white pill under it.
+  - **Filters on:** every pin shows its price under it: the price meter (Food & Beverage), "250 RON" (per night), "from 70 RON" (the cheapest service or ticket). Tapped, the name and the price on two lines.
+  - **Zoomed out:** a small tile without the icon. **Many places together:** one white pin with how many.
+
+  Spec: [`docs/29-pins.md`](docs/29-pins.md). Files: `assets/pins/` (SVG and PNG @1x–@3x, with anchors); reference `screens/reference/pins.html`; components C110–C112; `pin.*` colours in `docs/02` and `tokens.json`; *Pins* data in `docs/06`; rule A32 in the backend contract.
+
+### Earlier updates
+
 - **How do you take bookings? · Merg cards** — the booking step of Convert to Business (`BC5B`, `BC5BP`) now shows each plan as a **Merg card**, and the host gets **Bookings** (`BK1`) to change the plan later:
   - **In-app** (dark, Recommended, Free) and **By phone** (soft coral, Free) are two cards in a stack, each with the logo mark, a row of icons (Book · Accept · Confirm · Rewards / Call · Number · Agenda) and "People see Book / Call". The card in front is the choice; **tap the card at the back and it slides to the front**.
   - Under the stack, **What you get** for the card in front. In-app includes rewards for your customers (by hand or every month). With By phone in front, the required **Phone number people will call** closes the list, as before.
@@ -67,8 +80,6 @@ Read in this order, then build:
   - `BK1` **Bookings** (from Bookings in HP's Quick Actions): **Now** on the current plan; **Switch to <plan>** with the other plan in front, or greyed out "<plan> is your plan now"; "Once a month · last change on <date>"; **No bookings** at the bottom (what it opens is not designed, #62).
 
   Spec: [`docs/21-business-conversion.md`](docs/21-business-conversion.md) §6a and §6b. Small / medium / large references (BC5B and BC5BP replaced, BK1 new); C87 and C88 are now the Merg card and What you get; `plan.*` colours in `docs/02` and `tokens.json`; `bookingChannelChangedAt` in `docs/06`; rule A31 in the backend contract.
-
-### Earlier updates
 
 - **Brand · the logo merg.** — Idea 1 from the logo ideas is the logo. **Use the files in `assets/brand/` as they are**:
   - **logo**: the drawn letters "merg" and the dot (the full stop). Ink with a coral dot on light; white with a sun dot on coral and dark; one colour. Clear space, smallest sizes and what not to do are in `screenshots/reference/brand-logo.png`.
@@ -303,11 +314,11 @@ Copy this as the first message, adjusted for your app's repository:
 You are implementing new screens in our mobile app (Android + iOS). The complete design
 handoff is in design-handoff/ (README.md first). Follow it exactly:
 
-1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–28) before writing code.
+1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–29) before writing code.
 2. Map tokens.json into the app's theme (colours, type, radii, spacing). Do not add new values.
    Copy the images in design-handoff/assets/ into the app as they are (assets/tiles/README.md says
    where each file goes). Do not redraw, recolour or replace them.
-3. Build the shared components from docs/03-components.md first (C1–C109), then the screens from
+3. Build the shared components from docs/03-components.md first (C1–C112), then the screens from
    docs/04-screens.md, in the order: host services → host rooms → host team (TM1 → TM3, see
    docs/12-team.md) → host customers & rewards (CR1 → CR10, see docs/13-customers-rewards.md) →
    host reservations (RV1 → RV6, see docs/14-reservations.md) → public profiles (with their reviews,
@@ -324,6 +335,8 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    docs/19-admin.md) is a separate web app: build it after the mobile app, or in its own repository.
    The brand (app icon, loading screen SP1, logo; see docs/27-brand.md) is its own step and touches
    no other screen: copy the files in design-handoff/assets/brand/ as they are.
+   The pins (C110–C112, see docs/29-pins.md) use the files in design-handoff/assets/pins/ as they are;
+   their names, prices and the group's count are drawn in code.
 4. Every screen must match screenshots/{small,medium,large}/<id>.png. Use the HTML in
    screens/ for exact sizes. Respect docs/07 for small/medium/large and safe areas.
 5. Wire navigation exactly as docs/05-flows.md (and screens.json "links_to"). Screens with a
@@ -340,12 +353,12 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
 
 1. **Put the handoff next to the code.** Copy `design-handoff/` into the root of the mobile app repository (or add this repository as a git submodule) so the agent can read the docs and open the screenshots.
 2. **Start Claude Code in the app repository** (`claude` in a terminal at the repo root, or a Claude Code session on claude.ai/code with the app repo attached).
-3. **Plan first.** Paste the prompt above and ask for a plan before code: theme mapping (tokens → theme), the component list C1–C109 with where each will live, and the screen order. Review the plan, then let it implement.
+3. **Plan first.** Paste the prompt above and ask for a plan before code: theme mapping (tokens → theme), the component list C1–C112 with where each will live, and the screen order. Review the plan, then let it implement.
 4. **One phase per session / pull request.** Use these follow-up prompts in order and review each PR against the screenshots before starting the next:
 
    | Phase | Prompt to paste |
    |---|---|
-   | 1 · Theme + components | "Phase 1: map tokens.json into the theme and build components C1–C109 from docs/03 with previews at 360, 390 and 430 width. No screens yet." |
+   | 1 · Theme + components | "Phase 1: map tokens.json into the theme and build components C1–C112 from docs/03 with previews at 360, 390 and 430 width. No screens yet." |
    | 2 · Host tools | "Phase 2: build HS1–HS4 and HR1–HR4 (docs/04, flow C in docs/05). Match screenshots/*/hs*.png and hr*.png." |
    | 2b · Team | "Phase 2b: build the Team page exactly as docs/12-team.md: TM1 team list grouped Active / Paused / Invites with one pinned Invite to team, TM2 invite-by-username sheet, TM3 team member (Active / Paused, services checklist = Who does it, Remove, Save changes). Replace the existing Team screen. Wire HP Team tile → TM1. Data per docs/06 (Team member, Team invite). Done = docs/12 §8 at small, medium and large." |
    | 2c · Customers & rewards | "Phase 2c: build the Customers & rewards page exactly as docs/13-customers-rewards.md: CR1 People tab (group tiles, pick people, Send reward), CR2 New reward (live ticket, 40-char message, duration chips), CR3 sent, CR4 Rewards tab (automatic rules with switches, sent rewards with Used by), CR5–CR8 the 4-step monthly rule (When on the F4 week strip, Who from visits in the month before the send, Reward, Check and turn on), CR9 edit, CR10 details. Replace the existing Customers and Send Loyalty Reward screens. Wire HP Customers tile → CR1. Data and the monthly send logic per docs/06 (Customer, Reward, Automatic reward rule). Done = docs/13 §13 at small, medium and large." |
@@ -368,6 +381,7 @@ handoff is in design-handoff/ (README.md first). Follow it exactly:
    | 18 · Brand | "Phase 18: add the brand exactly as docs/27-brand.md, using the files in design-handoff/assets/brand/ as they are. App icon: iOS AppIcon.appiconset (light, dark, tinted); Android adaptive icon with the monochrome layer, and delete the template icons. Loading screen SP1: Android core-splashscreen theme, iOS UILaunchScreen with the SplashBackground colour and SplashLogo image. Website: the favicon tags and the logo in the top bar; admin: icon.svg. Match screenshots/*/sp1-loading.png and screens/reference/brand-*.html." |
    | 19 · Notifications | "Phase 19: build the Notifications page NT1 exactly as docs/28-notifications.md. Three groups: Always on (Booking updates with the lock pill, no switch), You choose (Reminders, Review requests, Rewards & offers: icon tile 44, name and one line, the 52 × 32 switch, ink when on; off turns the tile grey; a switch saves when flipped), Quiet hours (switch row, the noon-to-noon day bar with the sun and the dark quiet part with the moon, Start / End boxes with the 24-hour time picker, Time zone, Save quiet hours; off greys the bar, times and time zone at 0.4). Booking updates are always sent; the other three never while off or during quiet hours (rule A30). Check at 360, 390 and 430." |
    | 20 · Merg cards | "Phase 20: rebuild How do you take bookings? (BC5B / BC5BP) and build Bookings (BK1) exactly as docs/21-business-conversion.md §6a and §6b. Two Merg cards (C87) in a stack: the card in front at 58, the card at the back at 0 showing its top row; tapping the back card slides both in 0.45 s; In-app in front when BC5B opens. What you get (C88) follows the card in front; with By phone in front on BC5B the required Phone number people will call closes it. Bottom bar: 'You can change this once a month' and Continue with <plan> (BC5B), or 'Once a month · last change on <date>' and Switch to <plan> / greyed out '<plan> is your plan now' (BK1). BookingChannelChange once a month (rule A31). Check at 360, 390 and 430." |
+   | 21 · Pins | "Phase 21: build the pins exactly as docs/29-pins.md with the files in design-handoff/assets/pins/ (anchors in its README). Four kinds with their pin.* colour, icon and dot; the tip of the point on the exact spot. Tapped: the -tapped file and the white name pill 9 below the tip. Filters on: the price pill 5 below the tip on every pin (the meter, '<n> RON', 'from <n> RON'); tapped, the name and the price on two lines. Zoomed out: the -small file. Places too close together: pin-group with the count 15/700 in the middle of the tile. Rule A32." |
 
 5. **Verify every phase visually.** Run on an iPhone SE / 15 / 15 Pro Max simulator and 360 / ~393 / ~430-wide Android emulators, take screenshots, put them next to `screenshots/<size>/<id>.png` (overlay at 50 %), and go through `docs/09-acceptance-checklist.md`. Ask the agent to attach the screenshots and list any deviation in the PR description.
 6. **Keep open questions open.** If the agent hits anything in `docs/10-open-questions.md` (for example validation errors on TB3 or R3 offers), it adds a TODO and asks; it does not design it.
