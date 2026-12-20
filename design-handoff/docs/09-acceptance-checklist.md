@@ -115,3 +115,5 @@ Use this for every screen before calling it done.
 - [ ] Everything in `27-brand.md` §9 (definition of done).
 - [ ] **NT1**: Booking updates Always on (lock, no switch); one switch per notification, off greys its tile; quiet hours with the noon-to-noon day bar, Start / End, Time zone and Save quiet hours; off greys them at 0.4.
 - [ ] Everything in `28-notifications.md` §9 (definition of done).
+- [ ] **Pins**: four kinds (Food & Beverage, Accommodation, Entertainment, Attractions) with their colour, icon and dot; the tip on the exact spot; tapped with the ink ring and the name; with filters on, the price under every pin; the white group pin with the count.
+- [ ] Everything in `29-pins.md` §10 (definition of done).

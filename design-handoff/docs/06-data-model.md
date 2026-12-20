@@ -515,6 +515,23 @@ SiteConfig {
 }
 ```
 
+## Pins
+```ts
+PinPlace {
+  businessId, name: "Pensiunea Cetate",
+  kind: "FOOD_BEVERAGE" | "ACCOMMODATION" | "SERVICES" | "ATTRACTION",   // the colour and the icon; ATTRACTION is new
+  location: { lat, lng },                                    // the tip of the point sits here
+  price?: {                                                   // shown only with filters on
+    level?: 1 | 2 | 3 | 4,                                    // FOOD_BEVERAGE: the price meter
+    perNight?: money,                                         // ACCOMMODATION: the cheapest room per night
+    from?: money                                              // SERVICES: the cheapest service · ATTRACTION: the cheapest ticket
+  }
+}
+PinGroup { count: 12, location: { lat, lng } }               // places too close to show apart
+```
+- Prices are whole numbers; the app formats them ("250 RON", "250 RON / night", "from 70 RON", the meter and its level word).
+- Which places group together is decided by how close they are on screen; a group carries no kind.
+
 ## Display rules
 | Rule | Output |
 |---|---|

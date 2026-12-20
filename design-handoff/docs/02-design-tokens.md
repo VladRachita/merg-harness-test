@@ -57,6 +57,11 @@ Machine-readable values: [`../tokens.json`](../tokens.json). Map them once into 
 | `plan.phoneCard` | `#FFF1EE` → `#FFE2DC` (150°) | Merg cards: the By phone card |
 | `plan.recommended` | `#FFC94D` | Merg cards: the Recommended pill, the Rewards tile and the dot of the m mark |
 | `plan.tint` / `plan.icon` | `#FFE9E6` / `#E8403A` | What you get (C88): the In-app row tiles and icons |
+| `pin.foodBeverage` / `pin.foodBeverageTip` | `#FF5A4F` → `#E8403A` (150°) / `#E8403A` | Pins: the Food & Beverage tile / its point (`29-pins.md`) |
+| `pin.accommodation` / `pin.entertainment` | `#1D1B22` / `#FFC94D` | Pins: the Accommodation and Entertainment tiles |
+| `pin.attractions` | `#0E7C7B` | Pins: the Attractions tile (the complement of the logo's coral; white on it 5:1) |
+| `pin.dotOnDark` / `pin.dotOnLight` | `#FFC94D` / `#FF5A4F` | Pins: the dot in the tile's corner (sun on coral, ink, teal; coral on sun) |
+| `pin.groupEdge` | `#E7E3ED` | Pins: the 1.5 edge of the white group pin (the value of `line.card`) |
 
 ## Typography
 - Family: **Roboto** on Android, **system (SF Pro)** on iOS. Weights 400 / 500 / 600 / 700 / 800.
