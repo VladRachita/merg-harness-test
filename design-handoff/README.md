@@ -55,7 +55,7 @@ Read in this order, then build:
 | `assets/brand/` | The logo (SVG and PNG), the app icon (iOS `AppIcon.appiconset`, Android adaptive vectors and PNGs), the loading screen (Android vector + theme, iOS image set, colour and `Info.plist` keys), the website favicon set and the store icons and feature graphics. **Use these files as they are**; the map is in `assets/brand/README.md`, the rules in `docs/27-brand.md`. |
 | `screens/reference/brand-logo.html`, `brand-icons.html` | The logo, clear space, colours and what not to do; every icon and the loading screen, per platform. |
 | `assets/pins/` | The pin bodies: one per kind and state (the pin, tapped, small) and the group pin, as SVG (shapes) and PNG @1x–@3x (shadow baked in), with their anchors. **Use these files as they are**; the rules are in `assets/pins/README.md`. |
-| `assets/store-listing/` | The store screenshots, EN and RO: App Store iPhone (Dynamic Island medium 1206 × 2622, required; large 1320 × 2868) and Google Play phone (1080 × 1920), three each, numbered in upload order. The feature graphics are in `assets/brand/store/`. Where each goes: `assets/store-listing/README.md` and `docs/30-store-listing.md`. |
+| `assets/store-listing/` | The store screenshots, EN and RO: App Store iPhone (Dynamic Island medium 1206 × 2622, required; large 1320 × 2868) and Google Play phone (1080 × 1920), four each, numbered in upload order. The feature graphics are in `assets/brand/store/`. Where each goes: `assets/store-listing/README.md` and `docs/30-store-listing.md`. |
 | `screens/reference/pins.html` | Every pin in every state: the pin, tapped (name), filters on (price), filters on and tapped (name and price), zoomed out, many together. |
 | `screens.json` | Manifest: every screen id, title, purpose, files per size, and the screens it links to. |
 | `tokens.json` | Design tokens. |
@@ -65,10 +65,11 @@ Read in this order, then build:
 
 ## What's new in this update
 
-- **Store listing images** — new screenshots for the App Store and Google Play, in English and Romanian, and new feature graphics. Three images, customer features only:
+- **Store listing images** — new screenshots for the App Store and Google Play, in English and Romanian, and new feature graphics. Four images, customer features only:
   1. **Short videos** (with the merg. logo): a place's video with Book on the side and a "15% OFF" deal card;
   2. **Rewards & deals**: My activity → Rewards, three rewards from places you visited;
-  3. **Video reviews**: a review in video with the stars, a title and one line.
+  3. **Video reviews**: a review in video with the stars, a title and one line;
+  4. **My bookings**: My activity → Upcoming, three confirmed bookings and the "accepted" notification.
 
   No business rules, prices, durations, counts, dates or customer details: the only numbers are discount badges. Logo colours, no alcohol (4+). Apple now requires **iPhone with Dynamic Island (medium display)**, so every App Store image comes at 1206 × 2622 as well as 1320 × 2868. Guide: [`docs/30-store-listing.md`](docs/30-store-listing.md); files in `assets/store-listing/` and `assets/brand/store/` (the feature graphics are replaced).
 

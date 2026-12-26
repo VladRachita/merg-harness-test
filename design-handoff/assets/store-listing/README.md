@@ -1,6 +1,6 @@
 # Store listing screenshots
 
-The screenshots for the App Store and Google Play, in English (`en/`) and Romanian (`ro/`). Upload each folder's files **in the order of their names** (01, 02, 03). Every file is a PNG without transparency.
+The screenshots for the App Store and Google Play, in English (`en/`) and Romanian (`ro/`). Upload each folder's files **in the order of their names** (01 to 04). Every file is a PNG without transparency.
 
 | Folder | Store slot | Size |
 |---|---|---|

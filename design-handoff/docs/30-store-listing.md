@@ -8,7 +8,7 @@ Files: [`../assets/store-listing/`](../assets/store-listing/) (screenshots) and 
 
 ## 1. What goes where
 
-Upload the screenshots **in the order of their file names** (01, 02, 03), for each language.
+Upload the screenshots **in the order of their file names** (01 to 04), for each language.
 
 | Store | Where | Size | English | Romanian |
 |---|---|---|---|---|
@@ -19,18 +19,19 @@ Upload the screenshots **in the order of their file names** (01, 02, 03), for ea
 | Google Play | Main store listing → Feature graphic | 1024 × 500 | `brand/store/google-play-feature-graphic-en.png` | `brand/store/google-play-feature-graphic-ro.png` |
 | Google Play | Main store listing → App icon | 512 × 512 | `brand/store/google-play-icon-512.png` | — |
 
-The three screenshots, the same in every set:
+The four screenshots, the same in every set:
 
 | # | File | Shows | Headline (EN / RO) |
 |---|---|---|---|
 | 1 | `01-short-videos.png` | the merg. logo; a place's video with **Book** on the side; a deal card "15% OFF" | "Discover places in short videos." / "Descoperă locuri în clipuri scurte." |
 | 2 | `02-rewards-deals.png` | My activity → Rewards: three rewards from places you visited, the first one popped out | "Rewards and deals from places you love." / "Recompense și oferte de la locurile tale preferate." |
 | 3 | `03-video-reviews.png` | a review in video: who wrote it, the stars, a title and one line | "Real reviews, in video." / "Recenzii reale, pe video." |
+| 4 | `04-my-bookings.png` | My activity → Upcoming: three confirmed bookings (place, what, days as words, no times), and the notification "Maestro Bistro accepted your booking" | "All your bookings in one place." / "Toate rezervările tale într-un singur loc." |
 
 ## 2. What the images show, and what they leave out
 
-- **Customer features only**, the three above. No business (host) screens.
-- **The only numbers are discount badges** ("15% OFF"). No prices, durations, capacities, counts, dates or time limits.
+- **Customer features only**, the four above. No business (host) screens.
+- **The only numbers are discount badges** ("15% OFF"). No prices, durations, capacities, counts, dates, times or time limits; days are words ("Tomorrow", "Saturday").
 - **No business rules:** answer times, cancellation terms, "single use", how a discount is applied.
 - **No customer data:** sample names are fictional (Maestro Bistro, Maestro Host, Studio Glow, Ana Ionescu); no notes, visits or contacts.
 - **Logo colours:** ink headlines with the second line in coral, a light warm background; the merg. logo on the first image and on the feature graphic.
@@ -49,7 +50,7 @@ The three screenshots, the same in every set:
 
 **Google Play**: Google's help pages could not be read when these files were made, so check these points in Play Console when uploading:
 - Phone screenshots: 2 to 8, JPEG or 24-bit PNG without transparency; each side between 320 and 3840 px, the long side at most twice the short one. These are 1080 × 1920.
-- Some promoted places in Play ask for at least 4 screenshots at 1080 px or more; this set has 3.
+- Some promoted places in Play ask for at least 4 screenshots at 1080 px or more; this set has 4, at 1080 × 1920.
 - Feature graphic 1024 × 500, JPEG or 24-bit PNG without transparency. App icon 512 × 512 PNG.
 - The "15% OFF" badges show the app's own deals. Check them against Play's rules for promotional text in graphics before submitting.
 
