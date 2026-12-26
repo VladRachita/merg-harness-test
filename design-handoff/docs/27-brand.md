@@ -144,7 +144,7 @@ For the landing page ([`22-landing-page.md`](22-landing-page.md) §7). Serve the
 | Google Play | Main store listing → App icon | `store/google-play-icon-512.png` (512 × 512, square corners; Play rounds them) |
 | Google Play | Main store listing → Feature graphic, per language | `store/google-play-feature-graphic-en.png`, `-ro.png` (1024 × 500, no alpha) |
 
-The feature graphics are the ones on the canvas's **Store** page with the logo in place of the typed "merg"; nothing else changed. The store screenshots do not show the logo, so they are not part of this update.
+The feature graphics and the store screenshots come from the canvas's **Store · Listing images** page. Where each one goes, what they show and the store rules: [`30-store-listing.md`](30-store-listing.md).
 
 ## 8. Where the logo goes in other designs
 

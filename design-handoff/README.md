@@ -38,7 +38,8 @@ Read in this order, then build:
 26. [`docs/27-brand.md`](docs/27-brand.md) — the **brand**: the logo **merg.** and how to use it, the app icon for iOS (light, dark, tinted) and Android (adaptive, themed), the **loading screen** (`SP1`), the website favicon and the store icons, with where each file goes and its own definition of done.
 27. [`docs/28-notifications.md`](docs/28-notifications.md) — the full spec of the **Notifications** page (Always on: Booking updates · You choose: Reminders, Review requests, Rewards & offers, one switch each · Quiet hours with the sun-and-moon day bar, Start, End, Time zone, Save quiet hours), with its own definition of done.
 28. [`docs/29-pins.md`](docs/29-pins.md) — the **pins**: a tiny app icon with a point for four kinds of place (Food & Beverage, Accommodation, Entertainment, Attractions); tapped with the name, with the price when filters are on, zoomed out, and the group pin with how many. Files in `assets/pins/`.
-29. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
+29. [`docs/30-store-listing.md`](docs/30-store-listing.md) — the **store listing images** for the App Store and Google Play (EN and RO): which file goes in which slot and in what order, what the images show and leave out, the store rules they follow, and the text fields still needed to publish.
+30. [`docs/10-open-questions.md`](docs/10-open-questions.md) — what is **not** designed yet. Do not invent these; ask.
 
 ## What is in this folder
 
@@ -54,6 +55,7 @@ Read in this order, then build:
 | `assets/brand/` | The logo (SVG and PNG), the app icon (iOS `AppIcon.appiconset`, Android adaptive vectors and PNGs), the loading screen (Android vector + theme, iOS image set, colour and `Info.plist` keys), the website favicon set and the store icons and feature graphics. **Use these files as they are**; the map is in `assets/brand/README.md`, the rules in `docs/27-brand.md`. |
 | `screens/reference/brand-logo.html`, `brand-icons.html` | The logo, clear space, colours and what not to do; every icon and the loading screen, per platform. |
 | `assets/pins/` | The pin bodies: one per kind and state (the pin, tapped, small) and the group pin, as SVG (shapes) and PNG @1x–@3x (shadow baked in), with their anchors. **Use these files as they are**; the rules are in `assets/pins/README.md`. |
+| `assets/store-listing/` | The store screenshots, EN and RO: App Store iPhone (Dynamic Island medium 1206 × 2622, required; large 1320 × 2868) and Google Play phone (1080 × 1920), three each, numbered in upload order. The feature graphics are in `assets/brand/store/`. Where each goes: `assets/store-listing/README.md` and `docs/30-store-listing.md`. |
 | `screens/reference/pins.html` | Every pin in every state: the pin, tapped (name), filters on (price), filters on and tapped (name and price), zoomed out, many together. |
 | `screens.json` | Manifest: every screen id, title, purpose, files per size, and the screens it links to. |
 | `tokens.json` | Design tokens. |
@@ -63,6 +65,15 @@ Read in this order, then build:
 
 ## What's new in this update
 
+- **Store listing images** — new screenshots for the App Store and Google Play, in English and Romanian, and new feature graphics. Three images, customer features only:
+  1. **Short videos** (with the merg. logo): a place's video with Book on the side and a "15% OFF" deal card;
+  2. **Rewards & deals**: My activity → Rewards, three rewards from places you visited;
+  3. **Video reviews**: a review in video with the stars, a title and one line.
+
+  No business rules, prices, durations, counts, dates or customer details: the only numbers are discount badges. Logo colours, no alcohol (4+). Apple now requires **iPhone with Dynamic Island (medium display)**, so every App Store image comes at 1206 × 2622 as well as 1320 × 2868. Guide: [`docs/30-store-listing.md`](docs/30-store-listing.md); files in `assets/store-listing/` and `assets/brand/store/` (the feature graphics are replaced).
+
+### Earlier updates
+
 - **Pins** — how a place is marked, for four kinds of place. Each pin is a tiny app icon: the colour tile, the icon and the dot of **merg.** in its corner, with a point whose tip is the exact spot.
   - **Kinds:** Food & Beverage (coral, `utensils`), Accommodation (ink, `bed-double`), Entertainment (sun, `sparkles`) and **Attractions** (teal, `castle`; a new kind, #63).
   - **Tapped:** the pin grows, gets the ink ring, and the name shows in a white pill under it.
@@ -70,8 +81,6 @@ Read in this order, then build:
   - **Zoomed out:** a small tile without the icon. **Many places together:** one white pin with how many.
 
   Spec: [`docs/29-pins.md`](docs/29-pins.md). Files: `assets/pins/` (SVG and PNG @1x–@3x, with anchors); reference `screens/reference/pins.html`; components C110–C112; `pin.*` colours in `docs/02` and `tokens.json`; *Pins* data in `docs/06`; rule A32 in the backend contract.
-
-### Earlier updates
 
 - **How do you take bookings? · Merg cards** — the booking step of Convert to Business (`BC5B`, `BC5BP`) now shows each plan as a **Merg card**, and the host gets **Bookings** (`BK1`) to change the plan later:
   - **In-app** (dark, Recommended, Free) and **By phone** (soft coral, Free) are two cards in a stack, each with the logo mark, a row of icons (Book · Accept · Confirm · Rewards / Call · Number · Agenda) and "People see Book / Call". The card in front is the choice; **tap the card at the back and it slides to the front**.
@@ -314,7 +323,7 @@ Copy this as the first message, adjusted for your app's repository:
 You are implementing new screens in our mobile app (Android + iOS). The complete design
 handoff is in design-handoff/ (README.md first). Follow it exactly:
 
-1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–29) before writing code.
+1. Read design-handoff/README.md and every file in design-handoff/docs/ (01–30) before writing code.
 2. Map tokens.json into the app's theme (colours, type, radii, spacing). Do not add new values.
    Copy the images in design-handoff/assets/ into the app as they are (assets/tiles/README.md says
    where each file goes). Do not redraw, recolour or replace them.
